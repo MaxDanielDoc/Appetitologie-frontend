@@ -1,0 +1,109 @@
+[
+ {
+  "mode": "build",
+  "shape": "client draft block order (8_Draft_Homepage_EN)",
+  "theme": "brand",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage, reversed",
+  "nav": "one row, Knowledge panel added",
+  "footer": "mast + disclaimer",
+  "imagery": "generated hero photo, user portrait, user family photo, 3 own SVG illustrations",
+  "photos": [],
+  "entry": "/",
+  "sections": [
+   "hero",
+   "facts: plate chart + figure ledger",
+   "big question on deep field + year strip",
+   "conditions with evidence key + about sidebar",
+   "knowledge teasers",
+   "community band",
+   "footer"
+  ],
+  "signature": "UPF plate chart, 55% beet slice",
+  "waived": [
+   "80",
+   "81"
+  ],
+  "prompt": "Appetitologie home from the client homepage draft, own illustrations, community over consultation",
+  "date": "2026-11-30"
+ },
+ {
+  "mode": "redesign",
+  "depth": "restyle",
+  "scope": "page",
+  "shape": "kept (sectioned home)",
+  "theme": "brand, committed posture (tide shades, beet signal)",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage, reversed, slot on a light field bleeding off the right edge",
+  "nav": "two-row masthead on shadcn NavigationMenu + Sheet",
+  "footer": "mast on field-ink",
+  "imagery": "1 user portrait on a tide-100 plate, 1 empty hero slot",
+  "photos": [],
+  "entry": "/",
+  "sections": [
+   "hero",
+   "appetite statement",
+   "portrait",
+   "topic index",
+   "year strip on deep field",
+   "recommendations",
+   "journal cards + newsletter band",
+   "footer"
+  ],
+  "signature": "the year strip growing to scale on the deep teal field",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Appetitologie home restyle: palette shades, motion, shadcn",
+  "date": "2026-11-20"
+ },
+ {
+  "mode": "build",
+  "shape": "sectioned home (draw b8b0d6 Long Document, swapped)",
+  "theme": "brand (project palette)",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage, reversed",
+  "nav": "two-row masthead (kept)",
+  "footer": "mast",
+  "imagery": "1 user portrait, 1 empty hero slot",
+  "photos": [],
+  "entry": "/",
+  "fingerprint": "stage-hero/statement-prose/portrait-split/index/strip-chart+rows/rows-beside-head/typographic-grid/mast",
+  "sections": [
+   "hero",
+   "appetite statement",
+   "portrait",
+   "topic index",
+   "year strip + entry rows",
+   "recommendations rows",
+   "journal grid",
+   "footer"
+  ],
+  "signature": "the year strip: 39 minutes of industrial food in one compressed year",
+  "waived": [
+   "81"
+  ],
+  "prompt": "Appetitologie home page: Dr. Max Dienel, ultra-processed food and health, DE + EN",
+  "date": "2026-11-20"
+ },
+ {
+  "mode": "redesign",
+  "depth": "polish",
+  "scope": "component",
+  "shape": "site header",
+  "theme": "brand (project palette)",
+  "nav": "two-row masthead",
+  "footer": "not built yet",
+  "hero": "none yet",
+  "imagery": "none",
+  "photos": [],
+  "entry": "header",
+  "sections": [
+   "header"
+  ],
+  "signature": "Nutrition & Health panel mapping 5 areas to topic pages",
+  "waived": [],
+  "prompt": "Appetitologie: Dr. Max Dienel nutrition and health site, header polish",
+  "date": "2026-11-19"
+ }
+]

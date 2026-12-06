@@ -1,26 +1,352 @@
+/* Hallmark · shape: client draft (8_Draft_Homepage_EN, block order kept, own design) · genre: editorial · theme: brand
+ * paper: oklch(97.4% 0.004 135) · accent: oklch(45.1% 0.070 216) · display: Literata · body: Atkinson Hyperlegible Next · hero: Stage, reversed, the client's four processed-food photos as a staggered mosaic on a teal field, facts and community actions · nav: one row, wordmark left, six section links (Knowledge now a panel), DE/EN and contact, on a teal band with a hanging two-layer wave · footer: mast, plate mark beside the wordmark, legal line, references and the medical disclaimer · signature: three charts from the studies' own numbers (55 % of calories on the brand plate, 32 of 45 outcomes, +0.9 vs -0.9 kg), each drawing itself as its column scrolls in
+ * axes: light/roman-serif/cool · posture: committed (teal shades carry the hero wash, the big-question field, the panels and the footer; beet stays the one signal: the UPF share, the pain spots) · contrast: pass · fold: pass · motifs: the plate circle (logo, calorie plate, anatomy plate, panel rims) and one two-layer wave divider at surface changes · icons: lucide only, 1.75 stroke, tide on paper · motion: calm · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the client fixed the block order and copy, so the change is spent on the plate chart, the big question set at display size and the own illustrations */
+/* Hallmark · dropped onBlur, onClick, mobile-menu, nav-panel-about, nav-panel-nutrition · the hand-written menu handlers and panel ids moved into shadcn's NavigationMenu and Sheet (Radix), which now own open, close, focus and Escape and generate their own ids */
+/* Hallmark · waive 81 · data-slot family holds no photo yet · the Dienel family, ancestor and Price photos are to be supplied by Dr. Max; each slot names what goes in it and says the photos are being prepared */
+/* Hallmark · answered F18 · card-header and the other data-slot names are shadcn component markers, not picture slots; the one picture slot is data-slot=hero with its data-alt */
+/* Hallmark · answered F8 · the big question runs on GSAP ScrollTrigger (client's request): one pinned, scrubbed zoom through the year plus word, line, dot and card entrances in the same section; static three-view version under reduced motion and without script */
+/* Hallmark · answered F8 · the fact charts run on their own columns' view timelines as part of the facts section's reveal; the pain-spot pulse is a loop on one picture, off under reduced motion */
+/* Hallmark · answered F8 · the year strip's growth is the reveal of its own section on the same view timeline, so the page still runs one scroll pattern, not two stories */
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@theme {
+  --animate-panel-in: panel-in 160ms ease-out;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 }
 
+/* Fonts come from next/font CSS variables on <html>; shadcn's names map to
+ * ours (body face for UI, Literata for headings). Colours map shadcn's
+ * variables, which point at the brand tokens in :root below. */
+@theme inline {
+  --font-display: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-literata), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-atkinson), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-body: var(--font-atkinson), system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  /* shadcn accent is left unmapped: no component here uses it, and Hallmark
+   * reads --color-accent as the page signal (export-formats § shadcn). */
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/* shadcn/ui variables, pointed at the brand (Hallmark export-formats § shadcn). */
+:root {
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-raised);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-raised);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-tide-600);
+  --primary-foreground: var(--color-paper);
+  --secondary: var(--color-tide-50);
+  --secondary-foreground: var(--color-tide-800);
+  --muted: var(--color-paper-2);
+  --muted-foreground: var(--color-ink-3);
+  --accent: var(--color-paper-2);
+  --accent-foreground: var(--color-tide-800);
+  --destructive: var(--color-error);
+  --border: var(--color-rule);
+  --input: var(--color-rule);
+  --ring: var(--color-focus);
+  --radius: 0.5rem;
+}
+
+/* One container for every section and the header: 1440 cap, 64px gutters
+ * (24px under 60rem, 16px under 40rem), so left edges line up top to bottom. */
+@utility container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  border-radius: 2px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+/* Motion (calm): one entrance, one reveal, one press. Everything is visible
+ * without script and stands still under reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes strip-grow {
+  from {
+    transform: scaleX(0.02);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The hero settles once on load, staggered by --i (0.6s in all). */
+.rise {
+  animation: rise 520ms var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* The one reveal: sections fade up as they enter, driven by scroll in CSS
+ * (no script). Browsers without scroll timelines show them at once. */
+@supports (animation-timeline: view()) {
+  [data-reveal] {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+  [data-strip-grow] {
+    transform-origin: left center;
+    animation: strip-grow linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  [data-reveal],
+  [data-strip-grow] {
+    animation: none;
+  }
+}
+
+/* One icon language: every Lucide icon draws with the same 1.75 stroke. */
+.lucide {
+  stroke-width: 1.75;
+}
+
+/* Fact visuals (FactVisuals.tsx): each chart draws itself as the facts
+ * section scrolls in, on the same view timeline as the one reveal. The
+ * markup holds the final state, so browsers without scroll timelines and
+ * reduced motion show the finished charts. */
+@keyframes plate-draw {
+  from {
+    stroke-dashoffset: calc(var(--share) * 1px);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes dot-fill {
+  from {
+    opacity: 0.15;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+/* Each figure column is a named view timeline; its chart animates as that
+ * column scrolls in (side by side on desktop, one after another on phones). */
+@supports (animation-timeline: view()) {
+  [data-facts] > li {
+    view-timeline-name: --facts;
+  }
+  [data-draw] {
+    animation: plate-draw linear both;
+    animation-timeline: --facts;
+    animation-range: entry 40% cover 50%;
+  }
+  [data-dot] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: dot-fill linear both;
+    animation-timeline: --facts;
+    animation-range: entry calc(30% + var(--i) * 1.5%) entry calc(45% + var(--i) * 1.5%);
+  }
+  [data-bar] {
+    animation: bar-grow linear both;
+    animation-timeline: --facts;
+    animation-range: entry 60% cover 50%;
+  }
+}
+
+/* Spots on the anatomy photo (HealthSection): one slow ring that widens and
+ * fades, a calm pointer to where diet-related pain sits. */
+@keyframes spot-pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+.spot-pulse {
+  animation: spot-pulse 2400ms var(--ease-out) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-draw],
+  [data-dot],
+  [data-bar],
+  .spot-pulse {
+    animation: none;
+  }
+}
+
+/* Fact story (FactStory.tsx): the history band uncovers left to right, the
+ * three early products pop in, the study's figure settles and the four
+ * outcomes rise in turn, all on the story block's own view timeline. */
+@keyframes wedge-uncover {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  [data-story] {
+    view-timeline-name: --story;
+  }
+  [data-wedge] {
+    animation: wedge-uncover linear both;
+    animation-timeline: --story;
+    animation-range: entry 20% cover 45%;
+  }
+  [data-chip],
+  [data-outcome] {
+    animation: chip-pop linear both;
+    animation-timeline: --story;
+    animation-range: entry calc(35% + var(--i) * 8%) entry calc(60% + var(--i) * 8%);
+  }
+  [data-count] {
+    animation: chip-pop linear both;
+    animation-timeline: --story;
+    animation-range: entry 20% entry 55%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wedge],
+  [data-chip],
+  [data-outcome],
+  [data-count] {
+    animation: none;
+  }
+}
+
+/* Big-question scenes (QuestionScenes.tsx). Static by default: the three
+ * year views side by side. With motion allowed, GSAP adds .is-animated and
+ * the views stack in one pinned stage, zoomed through one after another. */
+.question-scenes.is-animated .year-stage {
+  height: calc(100svh - var(--header-h) - 3rem);
+  padding-block: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+}
+.question-scenes.is-animated .year-frames {
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+.question-scenes.is-animated .year-frame {
+  grid-area: 1 / 1;
+  align-items: center;
+  text-align: center;
+}
+.question-scenes.is-animated .year-graphic {
+  max-width: min(20rem, 34svh);
+}
+.question-scenes.is-animated .year-graphic-wide {
+  max-width: min(40rem, 100%);
+}
+.question-scenes.is-animated .year-frame > p:nth-of-type(2) {
+  justify-content: center;
+}
+.question-scenes.is-animated .year-steps,
+.question-scenes.is-animated .year-hint {
+  display: flex;
+}
+.question-scenes [data-step][data-active] {
+  background-color: var(--color-beet-300);
 }

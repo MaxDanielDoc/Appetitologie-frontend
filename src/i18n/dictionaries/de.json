@@ -1,0 +1,287 @@
+{
+  "brand": {
+    "name": "Appetitologie",
+    "byline": "Dr. med. Max Dienel",
+    "homeHint": "zur Startseite"
+  },
+  "a11y": {
+    "skipToContent": "Zum Inhalt springen",
+    "mainNav": "Hauptnavigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "languageSwitch": "Sprache wählen",
+    "footerNav": "Fußzeilen-Navigation"
+  },
+  "notFound": {
+    "title": "Diese Seite gibt es nicht",
+    "homeLink": "Zur Startseite"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Startseite",
+    "experiment": "Globales Ernährungs-Experiment",
+    "nutritionHealth": "Ernährung & Gesundheit",
+    "knowledge": "Wissen",
+    "consultation": "Beratung",
+    "aboutContact": "Über mich & Kontakt",
+    "about": "Über Dr. Max Dienel",
+    "contact": "Kontakt",
+    "recommendations": "Ernährungsempfehlungen",
+    "generations": "Langzeitfolgen über Generationen",
+    "articles": "Artikel"
+  },
+  "nutrition": {
+    "overview": "Was ist Appetitologie?",
+    "areas": {
+      "illness": "Krankheit & Ernährung",
+      "fitness": "Fitness & Ernährung",
+      "prevention": "Prävention",
+      "family": "Schwangerschaft & junge Familien",
+      "ageing": "Gesundes Altern"
+    },
+    "topics": {
+      "osteoarthritis": "Arthrose",
+      "atherosclerosis": "Arteriosklerose",
+      "adhd": "ADS/ADHS",
+      "cancer": "Krebs & Ernährung",
+      "fitVital": "Fit & vital",
+      "weightLoss": "Abnehmen",
+      "immune": "Abwehrkräfte stärken",
+      "happiness": "Glücklich durch Ernährung",
+      "infant": "Säuglingsernährung",
+      "dementia": "Alzheimer & Demenz",
+      "vitaminD": "Vitamin-D-Mangel"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Hochverarbeitete Lebensmittel und Gesundheit | Appetitologie",
+      "description": "Dr. med. Max Dienel zeigt, was hochverarbeitete Lebensmittel unserer Gesundheit und der unserer Kinder antun und wobei eine Ernährungsumstellung hilft."
+    },
+    "hero": {
+      "title": "Das globale Ernährungs-Experiment",
+      "lead": "Wie hochverarbeitete Lebensmittel (UPF) unserer Gesundheit schaden.",
+      "primary": "Zu den Fakten",
+      "secondary": "Der Community beitreten",
+      "images": [
+        "Eiswaffeln mit bunten Kugeln und Streuseln auf einem weißen Tisch",
+        "Große, bunt gedrehte Lutscher in einem Glas",
+        "Ein Glas Cola mit Eiswürfeln vor dunklem Hintergrund",
+        "Eine Schale Instantnudeln neben der roten Plastikverpackung"
+      ]
+    },
+    "facts": {
+      "title": "Fertiggerichte, Süßigkeiten, Softdrinks und Snacks bestimmen heute unsere Ernährung",
+      "lead": "Was bedeutet das für unsere Gesundheit und für die Gesundheit unserer Kinder?",
+      "figures": [
+        {
+          "value": "> 50 %",
+          "text": "der täglichen Kalorien in den USA stammen bereits aus UPF"
+        },
+        {
+          "value": "32",
+          "text": "Gesundheitsprobleme, für die ein hoher UPF-Verzehr mit einem höheren Risiko verbunden ist"
+        },
+        {
+          "value": "≈ 500 kcal",
+          "text": "essen wir pro Tag unbemerkt mehr, wenn wir uns UPF-reich ernähren"
+        }
+      ],
+      "plate": {
+        "caption": "Die Kalorien eines Tages als ein Teller: Menschen ab 1 Jahr, USA, 2021 bis 2023",
+        "upf": "Hochverarbeitete Lebensmittel",
+        "other": "Alles andere"
+      },
+      "visuals": {
+        "outcomes": {
+          "detail": "von 45 untersuchten Gesundheitsfolgen",
+          "label": "32 von 45 untersuchten Gesundheitsfolgen hingen mit einem höheren UPF-Verzehr zusammen"
+        },
+        "weight": {
+          "detail": "Gewichtsveränderung nach je 14 Tagen Kost, 20 Erwachsene",
+          "upf": "Hochverarbeitete Kost",
+          "unprocessed": "Unverarbeitete Kost",
+          "gain": "+0,9 kg",
+          "loss": "−0,9 kg"
+        }
+      },
+      "sourceShort": [
+        "CDC 2025",
+        "Lane et al., BMJ 2024",
+        "Hall et al., Cell Metabolism 2019"
+      ],
+      "history": {
+        "title": "Industrienahrung seit 1850",
+        "start": "Um 1850",
+        "startText": "Industriell hergestellte Lebensmittel wie Zucker, Fleischextrakt und Margarine gibt es seit dem Beginn der Industrialisierung.",
+        "products": [
+          "Zucker",
+          "Fleischextrakt",
+          "Margarine"
+        ],
+        "end": "Letzte Jahrzehnte",
+        "endText": "Erst jetzt ist ihr Verzehr weltweit dramatisch gestiegen.",
+        "note": "Schematisch, nicht maßstabsgetreu"
+      },
+      "study": {
+        "title": "Die Folgen sind messbar",
+        "participants": "fast 10 Millionen",
+        "participantsText": "Teilnehmende in einer großen Übersichtsarbeit",
+        "lead": "Wer viel UPF isst, erkrankt häufiger und stirbt früher. Unter anderem steigt das Risiko für:",
+        "outcomes": [
+          "Herzkrankheiten",
+          "Depressionen",
+          "Angststörungen",
+          "frühen Tod"
+        ]
+      }
+    },
+    "question": {
+      "consent": "Niemand hat diesem Experiment je zugestimmt.",
+      "consentRest": "Und doch nimmt heute fast die gesamte Menschheit daran teil.",
+      "intro": "Die unausgesprochene Forschungsfrage lautet:",
+      "title": "Wie viel hochverarbeitete Industrienahrung hält der Einzelne aus, und wie viel die Menschheit?",
+      "frames": [
+        {
+          "zoom": "Das ganze Jahr",
+          "unit": "Tage",
+          "note": "Fast das ganze Jahr."
+        },
+        {
+          "zoom": "Herangezoomt: die letzten 48 Stunden",
+          "unit": "Tage",
+          "note": "Der Ackerbau füllt 1,8 dieser 2 Tage."
+        },
+        {
+          "zoom": "Herangezoomt: die letzte Stunde",
+          "unit": "Minuten",
+          "note": "Die letzten 39 Minuten des Jahres."
+        }
+      ],
+      "scrollHint": "Scrollen zum Heranzoomen"
+    },
+    "experiment": {
+      "title": "Zwei Millionen Jahre in einem Jahr",
+      "figure": "39",
+      "figureUnit": "Minuten",
+      "figureLine": "So lange essen wir Industrienahrung, wäre die Menschheitsgeschichte ein Jahr.",
+      "stripNote": "Die letzten zwei Abschnitte sind vergrößert, damit sie sichtbar bleiben.",
+      "stripLabel": "Ein Jahr als Balken: 363 Tage steinzeitliche Rohkost, 1,8 Tage bäuerliche Vollwertkost, 39 Minuten industriell verarbeitete Lebensmittel",
+      "legend": [
+        {
+          "value": "363 Tage",
+          "label": "Steinzeitliche Rohkost"
+        },
+        {
+          "value": "1,8 Tage",
+          "label": "Bäuerliche Vollwertkost"
+        },
+        {
+          "value": "39 Minuten",
+          "label": "Industriell verarbeitete Lebensmittel"
+        }
+      ],
+      "entries": [
+        {
+          "title": "Die Zeitleiste",
+          "text": "In 170 Jahren hat sich unsere Ernährung stärker verändert als je zuvor."
+        },
+        {
+          "title": "Die Welt entdecken",
+          "text": "Weston A. Prices historische Reisen der 1930er-Jahre, von Alaska bis in die Alpen."
+        },
+        {
+          "title": "Generationen & Familiengeschichten",
+          "text": "Alte und neue Familienfotos, auch aus Dr. Max Dienels eigener Familie."
+        }
+      ],
+      "link": "Zum Experiment"
+    },
+    "healthy": {
+      "title": "Beschwerden lindern, gesund werden",
+      "lead": "Steigen Sie aus dem globalen Ernährungs-Experiment aus: Ich zeige Ihnen, welche Krankheiten Sie durch eine Ernährungsumstellung verbessern können.",
+      "legendTitle": "Bei jedem Thema sehen Sie auf einen Blick, worauf eine Empfehlung beruht:",
+      "levels": [
+        {
+          "name": "Gut belegt",
+          "text": "große, robuste Studien (evidenzbasiert)"
+        },
+        {
+          "name": "Erste Hinweise",
+          "text": "vielversprechend, noch nicht abschließend geprüft"
+        },
+        {
+          "name": "Klinische Erfahrung",
+          "text": "aus fast 40 Jahren ärztlicher Praxis"
+        },
+        {
+          "name": "Alternativmedizin",
+          "text": "aus der Erfahrungsheilkunde (erfahrungsbasiert)"
+        }
+      ],
+      "show": "Erkrankungen anzeigen",
+      "hide": "Erkrankungen ausblenden",
+      "all": "Alle Erkrankungen und Themen ansehen",
+      "conditions": {
+        "osteoarthritis": "Gelenk- und Rückenschmerzen lindern",
+        "atherosclerosis": "Arterienverkalkung bremsen",
+        "weightLoss": "Gesund abnehmen, und zwar dauerhaft",
+        "vitaminD": "Vitamin-D-Mangel erkennen und beheben",
+        "immune": "Das Immunsystem stärken",
+        "dementia": "Brain Food: Alzheimer vorbeugen und verbessern",
+        "cancer": "Ketogene Ernährung bei Krebs",
+        "adhd": "Ernährung bei ADHS: Was hilft?",
+        "infant": "Ernährungsempfehlungen für Schwangere, Stillende und Säuglinge",
+        "fitVital": "Fit im Alter: Mangelernährung vorbeugen"
+      },
+      "imageAlt": "Anatomisches Modell des menschlichen Rückens mit den Muskeln entlang der Wirbelsäule und der Schultern"
+    },
+    "doctor": {
+      "name": "Dr. med. Max Dienel",
+      "text": "Internist, Geriater und Ernährungsmediziner, seit fast 40 Jahren als Arzt tätig. Ich habe erlebt, wie ernährungsbedingte Krankheiten stetig zunehmen. Und ich habe gesehen, wie viel Patientinnen und Patienten selbst erreichen können, wenn sie ihre Ernährung umstellen.",
+      "qualificationsLabel": "Qualifikationen",
+      "qualifications": [
+        "Internist",
+        "Geriater",
+        "Ernährungsmediziner (DAEM/DGEM)",
+        "Oberarzt"
+      ],
+      "link": "Mehr über mich",
+      "imageAlt": "Dr. med. Max Dienel mit Brille und weißem Arztkittel",
+      "title": "Über Dr. med. Max Dienel"
+    },
+    "knowledge": {
+      "recommendations": {
+        "title": "Ernährungsempfehlungen",
+        "subtitle": "Echtes Essen statt Industrienahrung",
+        "text": "So bleiben Sie langfristig gesund.",
+        "link": "Zu den Empfehlungen",
+        "imageAlt": "Ernährungspyramide: unten Gemüse, Obst und Öl, darüber Fisch, Fleisch, Eier und Milch, dann Getreide, oben Süßes"
+      },
+      "generations": {
+        "title": "Langzeitfolgen von UPF über Generationen",
+        "subtitle": "Was wir essen, betrifft auch unsere Kinder und Enkel",
+        "text": "Tierstudien zeigen, dass Ernährungseinflüsse über epigenetische Veränderungen an die Nachkommen weitergegeben werden können. Zahlreiche Hinweise sprechen dafür, dass UPF auch künftigen Generationen schadet. Ein Thema, das bisher wenig Beachtung findet.",
+        "link": "Mehr zu den Langzeitfolgen",
+        "photoAlt": "Altes Familienfoto: ein junger Mann mit Brille, ein Mann im Anzug und ein älterer Mann sitzen zusammen im Wohnzimmer"
+      }
+    },
+    "community": {
+      "title": "Werden Sie Teil der Community",
+      "text": "Helfen Sie mit, die Langzeitfolgen hochverarbeiteter Lebensmittel bekannt zu machen. Unsere Community ist vorerst der Newsletter: neue Erkenntnisse und Artikel per E-Mail.",
+      "link": "Newsletter abonnieren"
+    },
+    "updated": "Zuletzt aktualisiert"
+  },
+  "footer": {
+    "address": "Bahnhofstr. 107b, Neuburg a.d. Donau",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz",
+    "copyrightOwner": "Dr. med. Max Dienel",
+    "references": "Quellen",
+    "disclaimer": "Die Inhalte dieser Website dienen nur der allgemeinen Information und ersetzen keine individuelle ärztliche Untersuchung oder Beratung."
+  }
+}

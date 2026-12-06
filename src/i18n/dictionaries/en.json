@@ -1,0 +1,287 @@
+{
+  "brand": {
+    "name": "Appetitologie",
+    "byline": "Dr. med. Max Dienel",
+    "homeHint": "home"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content",
+    "mainNav": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "languageSwitch": "Choose language",
+    "footerNav": "Footer navigation"
+  },
+  "notFound": {
+    "title": "This page doesn't exist",
+    "homeLink": "Go to the home page"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "English"
+  },
+  "nav": {
+    "home": "Home",
+    "experiment": "Global Nutrition Experiment",
+    "nutritionHealth": "Nutrition & Health",
+    "knowledge": "Knowledge",
+    "consultation": "Consultation",
+    "aboutContact": "About & Contact",
+    "about": "About Dr. Max Dienel",
+    "contact": "Contact",
+    "recommendations": "Dietary recommendations",
+    "generations": "Long-term effects across generations",
+    "articles": "Articles"
+  },
+  "nutrition": {
+    "overview": "What is Appetitologie?",
+    "areas": {
+      "illness": "Illness & Nutrition",
+      "fitness": "Fitness & Nutrition",
+      "prevention": "Prevention",
+      "family": "Pregnancy & Young Families",
+      "ageing": "Healthy Ageing"
+    },
+    "topics": {
+      "osteoarthritis": "Osteoarthritis",
+      "atherosclerosis": "Atherosclerosis",
+      "adhd": "ADD/ADHD",
+      "cancer": "Cancer & nutrition",
+      "fitVital": "Fit and vital",
+      "weightLoss": "Weight loss",
+      "immune": "Immune system",
+      "happiness": "Happiness through nutrition",
+      "infant": "Infant nutrition",
+      "dementia": "Alzheimer's/dementia",
+      "vitaminD": "Vitamin D deficiency"
+    }
+  },
+  "home": {
+    "meta": {
+      "title": "Ultra-processed food and your health | Appetitologie",
+      "description": "Dr. med. Max Dienel shows what ultra-processed food does to our health and our children's, and which conditions a change of diet can improve."
+    },
+    "hero": {
+      "title": "The Global Nutrition Experiment",
+      "lead": "How ultra-processed foods (UPF) harm our health.",
+      "primary": "See the facts",
+      "secondary": "Join the community",
+      "images": [
+        "Ice cream cones with colourful scoops and sprinkles lying on a white table",
+        "Large swirled lollipops in bright colours standing in a glass",
+        "A glass of cola with ice cubes on a dark background",
+        "A bowl of instant noodles beside its red plastic packet"
+      ]
+    },
+    "facts": {
+      "title": "Ready meals, sweets, soft drinks and snacks now dominate our diet",
+      "lead": "What does this mean for our health, and for the health of our children?",
+      "figures": [
+        {
+          "value": "> 50%",
+          "text": "of daily calories in the USA already come from UPF"
+        },
+        {
+          "value": "32",
+          "text": "health problems for which a high UPF intake is linked to a higher risk"
+        },
+        {
+          "value": "≈ 500 kcal",
+          "text": "more per day we eat without noticing on a UPF-rich diet"
+        }
+      ],
+      "plate": {
+        "caption": "A day's calories as one plate: people aged 1 and over, USA, 2021 to 2023",
+        "upf": "Ultra-processed food",
+        "other": "Everything else"
+      },
+      "visuals": {
+        "outcomes": {
+          "detail": "of 45 health outcomes examined",
+          "label": "32 of 45 health outcomes examined were linked to a higher UPF intake"
+        },
+        "weight": {
+          "detail": "Weight change after 14 days on each diet, 20 adults",
+          "upf": "Ultra-processed diet",
+          "unprocessed": "Unprocessed diet",
+          "gain": "+0.9 kg",
+          "loss": "−0.9 kg"
+        }
+      },
+      "sourceShort": [
+        "CDC 2025",
+        "Lane et al., BMJ 2024",
+        "Hall et al., Cell Metabolism 2019"
+      ],
+      "history": {
+        "title": "Industrial food since 1850",
+        "start": "Around 1850",
+        "startText": "Industrially produced foods such as sugar, meat extract and margarine have existed since the beginning of industrialisation.",
+        "products": [
+          "Sugar",
+          "Meat extract",
+          "Margarine"
+        ],
+        "end": "Recent decades",
+        "endText": "Only now has their consumption increased dramatically worldwide.",
+        "note": "Schematic, not to scale"
+      },
+      "study": {
+        "title": "The consequences are measurable",
+        "participants": "almost 10 million",
+        "participantsText": "participants in a large review of studies",
+        "lead": "People who eat a lot of UPF fall ill more often and die earlier. Among others, the risk rises for:",
+        "outcomes": [
+          "Heart disease",
+          "Depression",
+          "Anxiety disorders",
+          "Early death"
+        ]
+      }
+    },
+    "question": {
+      "consent": "Nobody ever consented to this experiment.",
+      "consentRest": "And yet almost all of humanity is now taking part in it.",
+      "intro": "The unspoken research question is:",
+      "title": "How much ultra-processed industrial food can the individual withstand, and how much can humanity?",
+      "frames": [
+        {
+          "zoom": "The whole year",
+          "unit": "days",
+          "note": "Almost the entire year."
+        },
+        {
+          "zoom": "Zoomed in: the last 48 hours",
+          "unit": "days",
+          "note": "Agriculture fills 1.8 of these 2 days."
+        },
+        {
+          "zoom": "Zoomed in: the last hour",
+          "unit": "minutes",
+          "note": "The last 39 minutes of the year."
+        }
+      ],
+      "scrollHint": "Scroll to zoom in"
+    },
+    "experiment": {
+      "title": "Two million years in one year",
+      "figure": "39",
+      "figureUnit": "minutes",
+      "figureLine": "How long we have eaten industrial food, if human history were one year.",
+      "stripNote": "The last two segments are enlarged to stay visible.",
+      "stripLabel": "One year as a bar: 363 days of stone-age raw food, 1.8 days of agricultural whole food, 39 minutes of industrially processed food",
+      "legend": [
+        {
+          "value": "363 days",
+          "label": "Stone-age raw food diet"
+        },
+        {
+          "value": "1.8 days",
+          "label": "Agricultural whole-food diet"
+        },
+        {
+          "value": "39 minutes",
+          "label": "Industrially processed food"
+        }
+      ],
+      "entries": [
+        {
+          "title": "The timeline",
+          "text": "Our diet changed more in 170 years than ever before."
+        },
+        {
+          "title": "Explore the world",
+          "text": "Weston A. Price’s historical journeys of the 1930s, from Alaska to the Alps."
+        },
+        {
+          "title": "Generations & family stories",
+          "text": "Old and new family photos, Dr. Max Dienel’s own included."
+        }
+      ],
+      "link": "Go to the experiment"
+    },
+    "healthy": {
+      "title": "Relieving symptoms, getting healthy",
+      "lead": "Opt out of the global nutrition experiment: I will show you which diseases you can improve by changing your diet.",
+      "legendTitle": "For each topic, you can see at a glance what a recommendation is based on:",
+      "levels": [
+        {
+          "name": "Well established",
+          "text": "large, robust studies (evidence based)"
+        },
+        {
+          "name": "Early evidence",
+          "text": "promising, not yet conclusively tested"
+        },
+        {
+          "name": "Clinical experience",
+          "text": "from almost 40 years of medical practice"
+        },
+        {
+          "name": "Alternative medicine",
+          "text": "from experiential medicine (experience based)"
+        }
+      ],
+      "show": "Show conditions",
+      "hide": "Hide conditions",
+      "all": "View all conditions and topics",
+      "conditions": {
+        "osteoarthritis": "Reducing joint and back pain",
+        "atherosclerosis": "Slowing down hardening of the arteries",
+        "weightLoss": "Losing weight healthily, for good",
+        "vitaminD": "Recognising and correcting vitamin D deficiency",
+        "immune": "Strengthening the immune system",
+        "dementia": "Brain food: preventing and improving Alzheimer's disease",
+        "cancer": "Ketogenic diet in cancer",
+        "adhd": "Nutrition in ADHD: what helps?",
+        "infant": "Dietary recommendations for pregnant women, breastfeeding mothers and infants",
+        "fitVital": "Staying fit in old age: preventing malnutrition"
+      },
+      "imageAlt": "Anatomical model of the human back showing the muscles along the spine and shoulders"
+    },
+    "doctor": {
+      "name": "Dr. med. Max Dienel",
+      "text": "Internist, geriatrician and specialist in nutritional medicine, practising medicine for almost 40 years. I have witnessed diet-related diseases rise steadily. And I have seen how much patients can achieve themselves when they change their diet.",
+      "qualificationsLabel": "Qualifications",
+      "qualifications": [
+        "Internist",
+        "Geriatrician",
+        "Nutritional physician (DAEM/DGEM)",
+        "Senior physician"
+      ],
+      "link": "More about me",
+      "imageAlt": "Dr. med. Max Dienel wearing glasses and a white doctor's coat",
+      "title": "About Dr. med. Max Dienel"
+    },
+    "knowledge": {
+      "recommendations": {
+        "title": "Dietary recommendations",
+        "subtitle": "Real food instead of industrial fare",
+        "text": "How to stay healthy in the long term.",
+        "link": "To the recommendations",
+        "imageAlt": "Food pyramid: vegetables, fruit and oil at the base, then fish, meat, eggs and dairy, then grains, with sweets on top"
+      },
+      "generations": {
+        "title": "Long-term effects of UPF across generations",
+        "subtitle": "What we eat also affects our children and grandchildren",
+        "text": "Animal studies show that dietary influences can be passed on to offspring through epigenetic changes. Numerous indications suggest that UPF also harms future generations. A topic that has so far received little attention.",
+        "link": "More on the long-term effects",
+        "photoAlt": "Old family photo: a young man with glasses, a man in a suit and an elderly man sitting together in a living room"
+      }
+    },
+    "community": {
+      "title": "Join the community",
+      "text": "Help make the long-term consequences of ultra-processed food known. For now, the newsletter is our community: new findings and articles by e-mail.",
+      "link": "Subscribe to the newsletter"
+    },
+    "updated": "Last updated"
+  },
+  "footer": {
+    "address": "Bahnhofstr. 107b, Neuburg a.d. Donau",
+    "impressum": "Legal notice",
+    "privacy": "Privacy policy",
+    "copyrightOwner": "Dr. med. Max Dienel",
+    "references": "References",
+    "disclaimer": "The content of this website is for general information only and does not replace an individual medical examination or consultation."
+  }
+}
