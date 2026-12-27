@@ -1,55 +1,83 @@
 import Link from "next/link";
+import { ArrowDownIcon, ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FACTS_ANCHOR, NEWSLETTER_PATH } from "@/config/home";
 import { localizedHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { HeroMosaic } from "./HeroMosaic";
+import { HeroUpfBackdrop } from "./HeroUpfBackdrop";
+import { HeroByline } from "./HeroByline";
+import { HeroTitle } from "./HeroTitle";
 
 interface HeroProps {
   lang: Locale;
   hero: Dictionary["home"]["hero"];
+  doctor: Dictionary["home"]["doctor"];
 }
 
 /**
- * Stage hero, reversed: the experiment's name on seven parts, the client's four photos of
- * processed food on five, on a light teal field that bleeds off the right edge and sits clear
- * of the header, so the header's wave shows against paper. The text and the
- * rings settle once on load (the page's one entrance); the headline and the
- * photo show at once, as they are the likely LCP elements. Actions follow
- * the client's focus (client-focus.md R1): the facts first, then the
- * community (the newsletter for now); no consultation button here.
+ * Full-bleed dark landing hero:
+ * - Vivid, high-resolution UPF photography cycling cleanly behind the title.
+ * - Kinetic capsule title above an ECG heartbeat line (HeroTitle): capsules
+ *   fly in and fuse into solid letters; the review preview can switch to
+ *   letter capsules or the monitor sweep. A real <h1> is always in the DOM.
  */
-export function Hero({ lang, hero }: HeroProps) {
+export function Hero({ lang, hero, doctor }: HeroProps) {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate">
-      <div
-        aria-hidden="true"
-        className="absolute inset-y-[var(--space-2xl)] right-0 -z-10 hidden w-[40%] rounded-l-[3rem] bg-field lg:block"
-      />
-      <div className="container grid items-center gap-y-12 pt-14 pb-16 lg:min-h-[calc(100svh-var(--header-h))] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-[var(--space-2xl)] lg:py-24">
-        <div className="min-w-0">
-          <h1
-            id="hero-title"
-            // No entrance on the headline: it is the LCP element, and fading
-            // it in from transparent delays LCP until the fade starts.
-            className="max-w-[16ch] text-[length:clamp(2.25rem,4.2vw+1rem,4.75rem)] text-tide-800"
-          >
-            {hero.title}
-          </h1>
-          <p className="lead rise mt-6 text-ink-2 [--i:1]">{hero.lead}</p>
-          <div className="rise mt-10 flex flex-wrap gap-3 [--i:2]">
-            <Button asChild size="lg">
-              <a href={`#${FACTS_ANCHOR}`}>{hero.primary}</a>
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-hero text-hero-ink-2"
+    >
+      <HeroUpfBackdrop />
+
+      <div className="relative z-20 container py-20 lg:py-28 [@media(min-width:1024px)_and_(max-height:820px)]:pt-[4.25rem] [@media(min-width:1024px)_and_(max-height:820px)]:pb-8">
+        <div className="mx-auto max-w-[68rem] text-center">
+          <p className="rise inline-flex items-center gap-2.5 rounded-full border border-hero-gold/55 bg-hero/80 px-4 py-1.5 text-[length:var(--text-xs)] font-semibold tracking-[0.16em] text-hero-gold uppercase backdrop-blur-sm [--i:0]">
+            <span
+              aria-hidden="true"
+              className="size-2 rounded-full bg-hero-accent"
+            />
+            {hero.eyebrow}
+          </p>
+
+          <HeroTitle
+            title={hero.title}
+            subtitle={
+              <p className="lead rise relative mx-auto mt-1 max-w-[44ch] text-[length:clamp(1.15rem,0.55vw+1rem,1.5rem)] font-medium text-hero-ink-2 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] [--i:1]">
+                {hero.lead}
+              </p>
+            }
+          />
+          <HeroByline lang={lang} doctor={doctor} />
+
+          <div className="rise mt-10 flex flex-wrap items-center justify-center gap-4 [--i:2] [@media(min-width:1024px)_and_(max-height:820px)]:mt-6">
+            <Button
+              asChild
+              size="lg"
+              className="bg-alert px-7 text-on-alert shadow-panel hover:bg-alert-strong"
+            >
+              <a href={`#${FACTS_ANCHOR}`}>
+                {hero.primary}
+                <ArrowDownIcon
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover/button:translate-y-0.5"
+                />
+              </a>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-hero-ink-2/60 bg-hero/75 px-7 text-hero-ink-2 backdrop-blur-sm hover:border-hero-gold hover:bg-hero-raised hover:text-hero-ink"
+            >
               <Link href={localizedHref(lang, NEWSLETTER_PATH)}>
                 {hero.secondary}
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5"
+                />
               </Link>
             </Button>
           </div>
-        </div>
-        <div className="px-6 lg:px-0">
-          <HeroMosaic alts={hero.images} />
         </div>
       </div>
     </section>

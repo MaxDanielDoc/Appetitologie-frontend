@@ -1,24 +1,20 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDownIcon } from "lucide-react";
+import { ArrowRightIcon, ChevronRightIcon } from "lucide-react";
 import anatomy from "@/assets/images/back-muscles-anatomy.jpg";
 import { HOME_CONDITIONS } from "@/config/home";
 import { TOPIC_ICONS } from "@/config/icons";
 import { NUTRITION_SECTION_PATH } from "@/config/navigation";
-import { buttonVariants } from "@/components/ui/button";
-import { textLink } from "@/components/ui/styles";
+import { Button } from "@/components/ui/button";
 import { localizedHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
-import { cn } from "@/lib/utils";
-import { EvidenceMark, type EvidenceLevel } from "./EvidenceMark";
 
 interface HealthSectionProps {
   lang: Locale;
   healthy: Dictionary["home"]["healthy"];
 }
 
-/** Where back and joint pain sits on the client's anatomy photo, in % of the plate. */
 const SPOTS = [
   { x: 50, y: 27 },
   { x: 28, y: 45 },
@@ -26,152 +22,118 @@ const SPOTS = [
   { x: 50, y: 78 },
 ] as const;
 
-/** Top edge of each evidence step, strongest (solid, dark) to experience based (dashed). */
-const STEP_EDGES = [
-  "border-tide-700",
-  "border-tide-500",
-  "border-tide-300",
-  "border-dashed border-tide-300",
+const DOT_COLORS = [
+  "bg-leaf",
+  "bg-leaf-soft",
+  "bg-gold",
+  "bg-alert",
 ] as const;
 
-/**
- * "Relieving symptoms, getting healthy" (client draft, block H5). The
- * client's anatomy photo on the brand's plate, its pain spots marked with a
- * slow pulse; beside it the evidence key as a four-step scale, strongest
- * first, so readers know how to weigh a recommendation before they open the
- * conditions. Those sit in a native <details>: hidden until "Show
- * conditions" as the draft asks, yet in the server HTML and without script.
- */
 export function HealthSection({ lang, healthy }: HealthSectionProps) {
   return (
     <section
       aria-labelledby="healthy-title"
-      className="pb-[var(--section-gap-l)]"
+      className="bg-night py-16 text-night-ink-2 lg:py-24"
     >
-      <div data-reveal className="container">
-        <div className="grid items-center gap-y-14 lg:grid-cols-12 lg:gap-x-[var(--gap-columns)]">
-          <figure className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[26rem] lg:col-span-5 lg:max-w-none">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 100 100"
-              fill="none"
-              className="diagram absolute inset-0 size-full"
+      <div className="container">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-8">
+            <h2
+              id="healthy-title"
+              className="inline-block border-b-2 border-alert pb-2 text-night-ink"
             >
-              <circle
-                cx="50"
-                cy="50"
-                r="49"
-                className="stroke-tide-200"
-                vectorEffect="non-scaling-stroke"
-              />
-              <circle
-                cx="50"
-                cy="50"
-                r="45.5"
-                strokeDasharray="1 2.5"
-                className="stroke-beet-200"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-            <div className="absolute inset-[8%] overflow-hidden rounded-full shadow-panel outline outline-1 -outline-offset-1 outline-ink/10">
-              <Image
-                src={anatomy}
-                alt={healthy.imageAlt}
-                placeholder="blur"
-                // 5 of 12 columns from 1024px (about 450px at the cap), up to
-                // 26rem below that, minus the plate's 8% rim on each side.
-                sizes="(min-width: 1440px) 450px, (min-width: 1024px) 32vw, 360px"
-                className="size-full object-cover"
-              />
-              {SPOTS.map((s) => (
-                <span
-                  key={`${s.x}-${s.y}`}
-                  aria-hidden="true"
-                  style={{ left: `${s.x}%`, top: `${s.y}%` } as CSSProperties}
-                  className="absolute size-4 -translate-x-1/2 -translate-y-1/2"
-                >
-                  <span className="spot-pulse absolute inset-0 rounded-full bg-beet-300" />
-                  <span className="absolute inset-0 rounded-full border-2 border-paper bg-beet-500" />
-                </span>
-              ))}
-            </div>
-          </figure>
-
-          <div className="lg:col-span-6 lg:col-start-7">
-            <h2 id="healthy-title" className="max-w-[18ch] text-tide-800">
               {healthy.title}
             </h2>
-            <p className="mt-5 max-w-[40ch] font-display text-[length:var(--text-title)] leading-snug text-ink-2">
+            <p className="lead mt-6 max-w-[52ch] text-night-muted">
               {healthy.lead}
             </p>
 
-            <p className="mt-[var(--space-xl)] text-ink-2">
+            <p className="mt-8 text-[length:var(--text-sm)] font-medium text-night-faint">
               {healthy.legendTitle}
             </p>
-            <ol className="mt-5 grid gap-x-[var(--gap-columns)] gap-y-6 sm:grid-cols-2">
+            <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
               {healthy.levels.map((l, i) => (
                 <li
                   key={l.name}
-                  className={cn("border-t-4 pt-4", STEP_EDGES[i])}
+                  className="flex items-start gap-2.5 text-[length:var(--text-sm)] text-night-muted"
                 >
-                  <span className="flex items-center gap-2.5">
-                    <EvidenceMark
-                      level={i as EvidenceLevel}
-                      className="size-5"
-                    />
-                    <strong className="font-semibold text-tide-900">
+                  <span
+                    aria-hidden="true"
+                    className={`mt-1.5 size-2.5 shrink-0 rounded-full ${DOT_COLORS[i] ?? "bg-leaf"}`}
+                  />
+                  <span>
+                    <strong className="font-semibold text-night-ink">
                       {l.name}
-                    </strong>
-                  </span>
-                  <span className="mt-1.5 block text-[length:var(--text-sm)] leading-snug text-ink-2">
-                    {l.text}
+                    </strong>{" "}
+                    – {l.text}
                   </span>
                 </li>
               ))}
-            </ol>
+            </ul>
           </div>
+
+          <figure className="relative mx-auto w-full max-w-[18rem] overflow-hidden rounded-2xl border border-night-line bg-night-raised shadow-panel lg:col-span-4 lg:max-w-none">
+            <Image
+              src={anatomy}
+              alt={healthy.imageAlt}
+              placeholder="blur"
+              sizes="(min-width: 1024px) 320px, 288px"
+              className="aspect-[4/3] w-full object-cover"
+            />
+            {SPOTS.map((s) => (
+              <span
+                key={`${s.x}-${s.y}`}
+                aria-hidden="true"
+                style={{ left: `${s.x}%`, top: `${s.y}%` } as CSSProperties}
+                className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2"
+              >
+                <span className="spot-pulse absolute inset-0 rounded-full bg-alert" />
+                <span className="absolute inset-0 rounded-full border-2 border-night bg-alert" />
+              </span>
+            ))}
+          </figure>
         </div>
 
-        <details className="group mt-[var(--space-2xl)] rounded-panel bg-tide-50 p-6 sm:p-8">
-          <summary
-            className={cn(
-              buttonVariants({ size: "lg" }),
-              "w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden",
-            )}
-          >
-            <span className="group-open:hidden">{healthy.show}</span>
-            <span className="hidden group-open:inline">{healthy.hide}</span>
-            <ChevronDownIcon
-              aria-hidden="true"
-              className="size-5 transition-transform duration-200 group-open:rotate-180"
-            />
-          </summary>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {HOME_CONDITIONS.map((c) => {
-              const Icon = TOPIC_ICONS[c.key];
-              return (
-                <li key={c.key} className="flex">
-                  <Link
-                    href={localizedHref(lang, c.path)}
-                    className="group/link flex w-full items-center gap-3 rounded-lg bg-paper-raised px-4 py-3.5 text-ink ring-1 ring-tide-100 transition-colors hover:bg-tide-600 hover:text-paper hover:ring-tide-600 active:translate-y-px"
-                  >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-full bg-tide-50 text-tide-700 transition-colors group-hover/link:bg-tide-500 group-hover/link:text-paper">
-                      <Icon aria-hidden="true" className="size-5" />
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {HOME_CONDITIONS.map((c) => {
+            const Icon = TOPIC_ICONS[c.key];
+            return (
+              <li key={c.key} className="flex">
+                <Link
+                  href={localizedHref(lang, c.path)}
+                  className="group/link flex w-full items-center justify-between gap-3 rounded-2xl border border-night-line bg-night-raised px-5 py-4 text-[length:var(--text-sm)] font-semibold text-night-ink-2 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-leaf hover:bg-night-inset"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-night-inset text-leaf-soft">
+                      <Icon aria-hidden="true" className="size-4" />
                     </span>
-                    {healthy.conditions[c.key]}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </details>
+                    <span>{healthy.conditions[c.key]}</span>
+                  </span>
+                  <ChevronRightIcon
+                    aria-hidden="true"
+                    className="size-4 shrink-0 text-leaf transition-transform duration-200 group-hover/link:translate-x-0.5"
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-        <Link
-          href={localizedHref(lang, NUTRITION_SECTION_PATH)}
-          className={`mt-6 ${textLink}`}
-        >
-          {healthy.all}
-        </Link>
+        <div className="mt-10">
+          <Button
+            asChild
+            size="lg"
+            className="bg-leaf px-7 text-on-leaf hover:bg-leaf-strong"
+          >
+            <Link href={localizedHref(lang, NUTRITION_SECTION_PATH)}>
+              {healthy.all}
+              <ArrowRightIcon
+                aria-hidden="true"
+                className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5"
+              />
+            </Link>
+          </Button>
+        </div>
       </div>
     </section>
   );

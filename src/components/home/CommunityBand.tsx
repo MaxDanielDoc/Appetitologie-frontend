@@ -1,59 +1,65 @@
 import Link from "next/link";
-import { PlateRings } from "@/components/decor/PlateRings";
+import { ArrowRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HOME_UPDATED, NEWSLETTER_PATH } from "@/config/home";
+import { CONTACT_PATH } from "@/config/navigation";
+import { NEWSLETTER_PATH, UPF_EDUCATORS_PATH } from "@/config/home";
 import { localizedHref, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 interface CommunityBandProps {
   lang: Locale;
   community: Dictionary["home"]["community"];
-  updatedLabel: string;
 }
 
-/**
- * The page's closing action (client-focus.md R1, Q-B): join the community,
- * which is the newsletter for now. Then the page's "last updated" line from
- * the client's draft footer, from a real content-change date.
- */
-export function CommunityBand({
-  lang,
-  community,
-  updatedLabel,
-}: CommunityBandProps) {
-  const updated = new Intl.DateTimeFormat(lang, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(HOME_UPDATED));
-
+export function CommunityBand({ lang, community }: CommunityBandProps) {
   return (
     <section
       aria-labelledby="community-title"
-      className="pb-[var(--section-gap)]"
+      className="bg-night pt-8 pb-20 lg:pt-12 lg:pb-24"
     >
       <div className="container">
-        <div className="relative isolate overflow-hidden rounded-panel bg-field px-6 py-12 sm:px-12 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-[var(--gap-columns)] lg:px-16 lg:py-16">
-          <PlateRings className="-right-28 -bottom-40 -z-10 size-[28rem] text-tide-300" />
-          <div className="lg:col-span-7">
-            <h2 id="community-title" className="text-tide-900">
-              {community.title}
-            </h2>
-            <p className="lead mt-4 max-w-[52ch] text-ink-2">
-              {community.text}
-            </p>
-          </div>
-          <div className="mt-8 lg:col-span-4 lg:col-start-9 lg:mt-0 lg:justify-self-end">
-            <Button asChild size="lg">
+        <div className="rounded-3xl border border-leaf-deep/50 bg-gradient-to-br from-leaf-night via-leaf-night-2 to-night px-6 py-12 text-night-ink-2 shadow-panel sm:px-12 sm:py-16 lg:px-16">
+          <p className="text-[length:var(--text-xs)] font-semibold tracking-[0.18em] text-gold uppercase">
+            {community.kicker}
+          </p>
+          <h2 id="community-title" className="mt-3 max-w-[28ch] text-night-ink">
+            {community.title}
+          </h2>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <Button
+              asChild
+              size="lg"
+              className="bg-alert px-7 text-on-alert hover:bg-alert-strong"
+            >
               <Link href={localizedHref(lang, NEWSLETTER_PATH)}>
-                {community.link}
+                {community.join}
+                <ArrowRightIcon
+                  aria-hidden="true"
+                  className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5"
+                />
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              className="bg-night-ink-2 px-7 text-night hover:bg-leaf-wash"
+            >
+              <Link href={localizedHref(lang, UPF_EDUCATORS_PATH)}>
+                {community.who}
+              </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-leaf-pale/55 bg-transparent px-7 text-night-ink-2 hover:border-night-ink-2 hover:bg-night-raised hover:text-night-ink"
+            >
+              <Link href={localizedHref(lang, CONTACT_PATH)}>
+                {community.contact}
               </Link>
             </Button>
           </div>
         </div>
-        <p className="mt-6 text-[length:var(--text-sm)] text-ink-3">
-          {updatedLabel}: <time dateTime={HOME_UPDATED}>{updated}</time>
-        </p>
       </div>
     </section>
   );

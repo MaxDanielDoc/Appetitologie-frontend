@@ -40,7 +40,7 @@ export function Quiz({ content: c, section }: QuizProps) {
             <li key={q.id} className="rounded-lg bg-paper-raised p-6 ring-1 ring-rule sm:p-8">
               <fieldset disabled={done}>
                 <legend className="flex gap-3 font-display text-[length:var(--text-title)] leading-snug text-tide-900">
-                  <span className="figure text-tide-400">{qi + 1}.</span>
+                  <span className="figure text-tide-600">{qi + 1}.</span>
                   <span>{q.question}</span>
                 </legend>
                 <div className="mt-5 grid gap-2 sm:grid-cols-3">

@@ -62,6 +62,7 @@
       "description": "Dr. med. Max Dienel zeigt, was hochverarbeitete Lebensmittel unserer Gesundheit und der unserer Kinder antun und wobei eine Ernährungsumstellung hilft."
     },
     "hero": {
+      "eyebrow": "FAKTEN · FOLGEN · NEUE WEGE",
       "title": "Das globale Ernährungs-Experiment",
       "lead": "Wie hochverarbeitete Lebensmittel (UPF) unserer Gesundheit schaden.",
       "primary": "Zu den Fakten",
@@ -74,20 +75,25 @@
       ]
     },
     "facts": {
+      "kicker": "Die Datenlage",
       "title": "Fertiggerichte, Süßigkeiten, Softdrinks und Snacks bestimmen heute unsere Ernährung",
+      "summary": "Fertiggerichte, Süßigkeiten, Softdrinks und Snacks bestimmen heute unsere Ernährung. Eine große Übersichtsarbeit mit fast zehn Millionen Teilnehmenden zeigt: Wer viel UPF isst, erkrankt häufiger – unter anderem an Herzkrankheiten, Depressionen und Angststörungen und stirbt früher.",
+      "sourcesLine": "Quellen: (1) Lane MM et al., BMJ 2024; (2) Hall KD et al., Cell Metabolism 2019",
       "lead": "Was bedeutet das für unsere Gesundheit und für die Gesundheit unserer Kinder?",
+      "consent": "Niemand hat diesem Experiment je zugestimmt.",
+      "consentRest": "Und doch nimmt fast die gesamte Menschheit daran teil.",
       "figures": [
         {
           "value": "> 50 %",
-          "text": "der täglichen Kalorien in den USA stammen bereits aus UPF"
+          "text": "der täglichen Kalorien stammen in den USA bereits aus UPF"
         },
         {
           "value": "32",
-          "text": "Gesundheitsprobleme, für die ein hoher UPF-Verzehr mit einem höheren Risiko verbunden ist"
+          "text": "Erkrankungen treten bei UPF-reicher Kost häufiger auf"
         },
         {
           "value": "≈ 500 kcal",
-          "text": "essen wir pro Tag unbemerkt mehr, wenn wir uns UPF-reich ernähren"
+          "text": "mehr pro Tag essen wir unbemerkt bei UPF-reicher Kost"
         }
       ],
       "plate": {
@@ -101,7 +107,6 @@
           "label": "32 von 45 untersuchten Gesundheitsfolgen hingen mit einem höheren UPF-Verzehr zusammen"
         },
         "weight": {
-          "detail": "Gewichtsveränderung nach je 14 Tagen Kost, 20 Erwachsene",
           "upf": "Hochverarbeitete Kost",
           "unprocessed": "Unverarbeitete Kost",
           "gain": "+0,9 kg",
@@ -140,28 +145,8 @@
       }
     },
     "question": {
-      "consent": "Niemand hat diesem Experiment je zugestimmt.",
-      "consentRest": "Und doch nimmt heute fast die gesamte Menschheit daran teil.",
-      "intro": "Die unausgesprochene Forschungsfrage lautet:",
-      "title": "Wie viel hochverarbeitete Industrienahrung hält der Einzelne aus, und wie viel die Menschheit?",
-      "frames": [
-        {
-          "zoom": "Das ganze Jahr",
-          "unit": "Tage",
-          "note": "Fast das ganze Jahr."
-        },
-        {
-          "zoom": "Herangezoomt: die letzten 48 Stunden",
-          "unit": "Tage",
-          "note": "Der Ackerbau füllt 1,8 dieser 2 Tage."
-        },
-        {
-          "zoom": "Herangezoomt: die letzte Stunde",
-          "unit": "Minuten",
-          "note": "Die letzten 39 Minuten des Jahres."
-        }
-      ],
-      "scrollHint": "Scrollen zum Heranzoomen"
+      "intro": "Die unausgesprochene Versuchsfrage lautet:",
+      "title": "Wie viel industriell hoch verarbeitete Nahrung hält der Einzelne aus – und wie viel die Menschheit?"
     },
     "experiment": {
       "title": "Zwei Millionen Jahre in einem Jahr",
@@ -198,50 +183,75 @@
           "text": "Alte und neue Familienfotos, auch aus Dr. Max Dienels eigener Familie."
         }
       ],
-      "link": "Zum Experiment"
+      "link": "Zum Experiment",
+      "history": {
+        "title": "Wie hat sich unser Essen verändert?",
+        "lead": "Von frühen Ernährungsformen bis zur modernen Lebensmittelindustrie. Entdecken Sie, wie sich die Ernährungsgewohnheiten des Menschen im Laufe der Geschichte verändert haben:",
+        "intro": "Die Menschheit hat …",
+        "unit": "Jahre",
+        "rows": [
+          {
+            "value": "2.000.000",
+            "text": "Erfahrung mit Steinzeiternährung als Jäger und Sammler"
+          },
+          {
+            "value": "10.000",
+            "text": "Erfahrung mit Vollwertkost als sesshafte Bauern"
+          },
+          {
+            "value": "170",
+            "text": "Erfahrung mit industriell verarbeiteten Nahrungsmitteln (UPF)"
+          }
+        ],
+        "only": "Nur",
+        "link": "Unsere Ernährungsgeschichte",
+        "tooThin": "Im Maßstab der Menschheitsgeschichte sind diese Jahre zu schmal, um sie zu sehen."
+      }
     },
     "healthy": {
-      "title": "Beschwerden lindern, gesund werden",
+      "kicker": "Ärztliche Praxis",
+      "title": "Beschwerden verringern – gesund werden",
       "lead": "Steigen Sie aus dem globalen Ernährungs-Experiment aus: Ich zeige Ihnen, welche Krankheiten Sie durch eine Ernährungsumstellung verbessern können.",
       "legendTitle": "Bei jedem Thema sehen Sie auf einen Blick, worauf eine Empfehlung beruht:",
       "levels": [
         {
           "name": "Gut belegt",
-          "text": "große, robuste Studien (evidenzbasiert)"
+          "text": "große, aussagekräftige Studien"
         },
         {
           "name": "Erste Hinweise",
           "text": "vielversprechend, noch nicht abschließend geprüft"
         },
         {
-          "name": "Klinische Erfahrung",
+          "name": "Erfahrungswissen",
           "text": "aus fast 40 Jahren ärztlicher Praxis"
         },
         {
           "name": "Alternativmedizin",
-          "text": "aus der Erfahrungsheilkunde (erfahrungsbasiert)"
+          "text": "aus der Erfahrungsmedizin"
         }
       ],
       "show": "Erkrankungen anzeigen",
       "hide": "Erkrankungen ausblenden",
-      "all": "Alle Erkrankungen und Themen ansehen",
+      "all": "Alle Krankheiten und Themen ansehen",
       "conditions": {
-        "osteoarthritis": "Gelenk- und Rückenschmerzen lindern",
+        "osteoarthritis": "Gelenk- und Rückenschmerzen verringern",
         "atherosclerosis": "Arterienverkalkung bremsen",
-        "weightLoss": "Gesund abnehmen, und zwar dauerhaft",
+        "weightLoss": "Gesund abnehmen – dauerhaft",
         "vitaminD": "Vitamin-D-Mangel erkennen und beheben",
-        "immune": "Das Immunsystem stärken",
+        "immune": "Immunsystem stärken",
         "dementia": "Brain Food: Alzheimer vorbeugen und verbessern",
         "cancer": "Ketogene Ernährung bei Krebs",
-        "adhd": "Ernährung bei ADHS: Was hilft?",
-        "infant": "Ernährungsempfehlungen für Schwangere, Stillende und Säuglinge",
-        "fitVital": "Fit im Alter: Mangelernährung vorbeugen"
+        "adhd": "Ernährung bei ADHS – was hilft?",
+        "infant": "Schwangere, Stillende und Säuglinge",
+        "fitVital": "Fit im Alter – Mangelernährung verhindern"
       },
       "imageAlt": "Anatomisches Modell des menschlichen Rückens mit den Muskeln entlang der Wirbelsäule und der Schultern"
     },
     "doctor": {
+      "kicker": "DER ARZT",
       "name": "Dr. med. Max Dienel",
-      "text": "Internist, Geriater und Ernährungsmediziner, seit fast 40 Jahren als Arzt tätig. Ich habe erlebt, wie ernährungsbedingte Krankheiten stetig zunehmen. Und ich habe gesehen, wie viel Patientinnen und Patienten selbst erreichen können, wenn sie ihre Ernährung umstellen.",
+      "text": "Internist, Geriater und Ernährungsmediziner – seit fast 40 Jahren als Arzt tätig. Ich habe erlebt, wie ernährungsbedingte Krankheiten stetig zunehmen. Und wie viel Patientinnen und Patienten selbst erreichen können, wenn sie ihre Ernährung umstellen.",
       "qualificationsLabel": "Qualifikationen",
       "qualifications": [
         "Internist",
@@ -251,37 +261,50 @@
       ],
       "link": "Mehr über mich",
       "imageAlt": "Dr. med. Max Dienel mit Brille und weißem Arztkittel",
-      "title": "Über Dr. med. Max Dienel"
+      "title": "Über Dr. med. Max Dienel",
+      "storyTitle": "Warum mir dieses Thema so am Herzen liegt.",
+      "storyLead": "Meine ärztliche Erfahrung, meine Motivation und die Fragen, die mich zu dieser Initiative geführt haben.",
+      "storyLink": "Meine Geschichte",
+      "byline": {
+        "by": "Ein Projekt von",
+        "qualifications": "Internist, Geriater und Ernährungsmediziner",
+        "yearsPrefix": "fast",
+        "years": "40",
+        "yearsLabel": "Jahre als Arzt"
+      }
     },
     "knowledge": {
       "recommendations": {
-        "title": "Ernährungsempfehlungen",
-        "subtitle": "Echtes Essen statt Industrienahrung",
+        "kicker": "Was kann ich heute verändern?",
+        "title": "Die Ernährungs­empfehlungen",
+        "subtitle": "Echtes Essen statt Industriekost",
         "text": "So bleiben Sie langfristig gesund.",
         "link": "Zu den Empfehlungen",
-        "imageAlt": "Ernährungspyramide: unten Gemüse, Obst und Öl, darüber Fisch, Fleisch, Eier und Milch, dann Getreide, oben Süßes"
+        "imageAlt": "Plakat der Dietary Guidelines for Americans 2026: umgedrehte Pyramide mit Eiweiß, Milchprodukten, gesunden Fetten, Gemüse und Obst oben und Vollkorn unten an der Spitze"
       },
       "generations": {
-        "title": "Langzeitfolgen von UPF über Generationen",
+        "kicker": "Die zentrale Frage",
+        "title": "Langzeitfolgen von hochverarbeiteten Nahrungsmitteln (UPF) über Generationen",
         "subtitle": "Was wir essen, betrifft auch unsere Kinder und Enkel",
-        "text": "Tierstudien zeigen, dass Ernährungseinflüsse über epigenetische Veränderungen an die Nachkommen weitergegeben werden können. Zahlreiche Hinweise sprechen dafür, dass UPF auch künftigen Generationen schadet. Ein Thema, das bisher wenig Beachtung findet.",
-        "link": "Mehr zu den Langzeitfolgen",
+        "text": "Tierversuche zeigen: Ernährungseinflüsse können über epigenetische Veränderungen an Nachkommen weitergegeben werden. Zahlreiche Hinweise sprechen dafür, dass UPF auch kommende Generationen schädigen. Ein bisher kaum beachtetes Thema.",
+        "link": "Mehr erfahren",
         "photoAlt": "Altes Familienfoto: ein junger Mann mit Brille, ein Mann im Anzug und ein älterer Mann sitzen zusammen im Wohnzimmer"
       }
     },
     "community": {
-      "title": "Werden Sie Teil der Community",
-      "text": "Helfen Sie mit, die Langzeitfolgen hochverarbeiteter Lebensmittel bekannt zu machen. Unsere Community ist vorerst der Newsletter: neue Erkenntnisse und Artikel per E-Mail.",
-      "link": "Newsletter abonnieren"
-    },
-    "updated": "Zuletzt aktualisiert"
+      "kicker": "Aktiv werden",
+      "title": "Gemeinsam etwas verändern: Werde aktiv als UPF-Aufklärer",
+      "who": "Was sind die UPF-Aufklärer?",
+      "join": "Community UPF-Aufklärer beitreten",
+      "contact": "Kontakt"
+    }
   },
   "footer": {
     "address": "Bahnhofstr. 107b, Neuburg a.d. Donau",
     "impressum": "Impressum",
     "privacy": "Datenschutz",
     "copyrightOwner": "Dr. med. Max Dienel",
-    "references": "Quellen",
-    "disclaimer": "Die Inhalte dieser Website dienen nur der allgemeinen Information und ersetzen keine individuelle ärztliche Untersuchung oder Beratung."
+    "disclaimer": "Die Inhalte dieser Website dienen der allgemeinen Information und ersetzen keine individuelle ärztliche Untersuchung oder Beratung.",
+    "asOf": "Stand"
   }
 }

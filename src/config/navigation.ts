@@ -72,24 +72,23 @@ export interface PrimaryNavItem {
   panel?: PanelId;
 }
 
-/** The six launch menu items, in order (Community stays hidden). */
+/** The main menu, in order. Dietary recommendations is its own item (client draft 9). */
 export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
   { key: "home", path: "/" },
   { key: "experiment", path: "/globales-ernaehrungs-experiment" },
   { key: "nutritionHealth", path: NUTRITION_SECTION_PATH, panel: "nutrition" },
+  { key: "recommendations", path: RECOMMENDATIONS_PATH },
   { key: "knowledge", path: KNOWLEDGE_PATH, panel: "knowledge" },
   { key: "consultation", path: "/beratung" },
   { key: "aboutContact", path: "/ueber-dr-dienel", panel: "about" },
 ];
 
 /**
- * Links in the list panels. Knowledge holds the client's Dietary
- * Recommendations and Long-Term Effects pages (client-focus.md Q-E) and the
- * articles. FAQ, Impressum and Privacy join About once their slugs are decided (Q1).
+ * Links in the list panels. Knowledge holds the client's Long-Term Effects
+ * page (client-focus.md Q-E) and the articles. FAQ, Impressum and Privacy join About once their slugs are decided (Q1).
  */
 export const PANEL_LINKS: Record<ListPanelId, readonly { key: NavKey; path: string }[]> = {
   knowledge: [
-    { key: "recommendations", path: RECOMMENDATIONS_PATH },
     { key: "generations", path: GENERATIONS_PATH },
     { key: "articles", path: BLOG_PATH },
   ],

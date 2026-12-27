@@ -13,6 +13,7 @@
 @import "./base.css" layer(base);
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./palettes.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -178,33 +179,151 @@ body {
   }
 }
 
+/* Hero monitor (HeroHeadline.tsx): the title is revealed once by a monitor
+ * sweep while an ECG trace draws beneath it; then a faint pulse keeps running
+ * along the trace. Final states are the visible ones, so no-script, reduced
+ * motion and unsupported browsers all show the full, still title. */
+.hero-monitor__title {
+  margin-inline: auto;
+  max-width: 20ch;
+  font-size: clamp(2.5rem, 6.4vw + 0.5rem, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--color-hero-ink);
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 0.45),
+    0 8px 32px rgb(0 0 0 / 0.55);
+  animation: monitor-reveal 1.5s var(--ease-in-out) 0.25s both;
+}
+.hero-monitor__sweep {
+  position: absolute;
+  top: -4%;
+  bottom: 18%;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--color-hero-accent);
+  box-shadow:
+    0 0 12px 2px color-mix(in oklab, var(--color-hero-accent) 70%, transparent),
+    0 0 40px 8px color-mix(in oklab, var(--color-hero-accent) 30%, transparent);
+  opacity: 0;
+  animation: monitor-sweep 1.5s var(--ease-in-out) 0.25s both;
+}
+.hero-monitor__trace {
+  display: block;
+  width: min(100%, 52rem);
+  height: clamp(2.5rem, 5vw, 4rem);
+  margin: 0.75rem auto 0;
+  overflow: visible;
+}
+.hero-monitor__line,
+.hero-monitor__pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.hero-monitor__line {
+  stroke: color-mix(in oklab, var(--color-hero-accent) 75%, transparent);
+  stroke-width: 2;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--color-hero-accent) 55%, transparent));
+  animation: monitor-draw 1.5s var(--ease-in-out) 0.25s both;
+}
+.hero-monitor__pulse {
+  stroke: var(--color-hero-ink);
+  stroke-width: 3;
+  stroke-dasharray: 70 930;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px var(--color-hero-accent));
+  animation:
+    monitor-pulse-in 0.4s ease-out 1.75s both,
+    monitor-pulse 3.2s linear 1.75s infinite;
+}
+@keyframes monitor-reveal {
+  from { clip-path: inset(-10% 100% -10% 0); }
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+@keyframes monitor-sweep {
+  0% { left: 0; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+@keyframes monitor-draw {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes monitor-pulse-in {
+  to { opacity: 0.9; }
+}
+@keyframes monitor-pulse {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-monitor__title,
+  .hero-monitor__line { animation: none; }
+  .hero-monitor__sweep,
+  .hero-monitor__pulse { display: none; }
+}
+
+/* Hero byline (HeroByline.tsx): the physician's credit rises in once the
+ * capsule title has settled; a ring round his portrait pulses on the same
+ * 3.2s beat as the ECG trace's pulse, so the heartbeat runs into him. */
+.hero-byline {
+  animation: rise 600ms var(--ease-out) 1.6s both;
+}
+.hero-byline__portrait::before,
+.hero-byline__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+/* a soft halo that breathes with the beat */
+.hero-byline__portrait::before {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-hero-accent) 35%, transparent);
+}
+/* the pulse ring */
+.hero-byline__portrait::after {
+  border: 2px solid var(--color-hero-accent);
+  opacity: 0;
+  animation: byline-pulse 3.2s var(--ease-out) 1.75s infinite;
+}
+@keyframes byline-pulse {
+  0%,
+  62% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  66% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-byline,
+  .hero-byline__portrait::after {
+    animation: none;
+  }
+}
+
 /* One icon language: every Lucide icon draws with the same 1.75 stroke. */
 .lucide {
   stroke-width: 1.75;
 }
 
-/* Fact visuals (FactVisuals.tsx): each chart draws itself as the facts
- * section scrolls in, on the same view timeline as the one reveal. The
+/* Bars (OfficialAdvice, StudyVisuals) grow on the --facts view timeline. The
  * markup holds the final state, so browsers without scroll timelines and
- * reduced motion show the finished charts. */
-@keyframes plate-draw {
-  from {
-    stroke-dashoffset: calc(var(--share) * 1px);
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes dot-fill {
-  from {
-    opacity: 0.15;
-    transform: scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+ * reduced motion show the finished bars. */
 @keyframes bar-grow {
   from {
     transform: scaleX(0);
@@ -216,21 +335,6 @@ body {
 /* Each figure column is a named view timeline; its chart animates as that
  * column scrolls in (side by side on desktop, one after another on phones). */
 @supports (animation-timeline: view()) {
-  [data-facts] > li {
-    view-timeline-name: --facts;
-  }
-  [data-draw] {
-    animation: plate-draw linear both;
-    animation-timeline: --facts;
-    animation-range: entry 40% cover 50%;
-  }
-  [data-dot] {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: dot-fill linear both;
-    animation-timeline: --facts;
-    animation-range: entry calc(30% + var(--i) * 1.5%) entry calc(45% + var(--i) * 1.5%);
-  }
   [data-bar] {
     animation: bar-grow linear both;
     animation-timeline: --facts;
@@ -255,25 +359,14 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-draw],
-  [data-dot],
   [data-bar],
   .spot-pulse {
     animation: none;
   }
 }
 
-/* Fact story (FactStory.tsx): the history band uncovers left to right, the
- * three early products pop in, the study's figure settles and the four
- * outcomes rise in turn, all on the story block's own view timeline. */
-@keyframes wedge-uncover {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
+/* Story block (ReviewSection): the study's figure settles and the outcomes
+ * rise in turn, on the story block's own view timeline. */
 @keyframes chip-pop {
   from {
     opacity: 0;
@@ -288,12 +381,6 @@ body {
   [data-story] {
     view-timeline-name: --story;
   }
-  [data-wedge] {
-    animation: wedge-uncover linear both;
-    animation-timeline: --story;
-    animation-range: entry 20% cover 45%;
-  }
-  [data-chip],
   [data-outcome] {
     animation: chip-pop linear both;
     animation-timeline: --story;
@@ -307,46 +394,170 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-wedge],
-  [data-chip],
   [data-outcome],
   [data-count] {
     animation: none;
   }
 }
 
-/* Big-question scenes (QuestionScenes.tsx). Static by default: the three
- * year views side by side. With motion allowed, GSAP adds .is-animated and
- * the views stack in one pinned stage, zoomed through one after another. */
-.question-scenes.is-animated .year-stage {
-  height: calc(100svh - var(--header-h) - 3rem);
-  padding-block: var(--space-lg);
-  display: flex;
-  flex-direction: column;
+/* Food pyramid (FoodPyramid.tsx): label rows match the picture's four shelves
+ * from 1024px; pointing at a label dims the other three shelves. */
+.pyramid-shade {
+  opacity: 0;
+  transition: opacity var(--dur-short) var(--ease-out);
 }
-.question-scenes.is-animated .year-frames {
-  flex: 1;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: center;
+div.pyramid-rows {
+  grid-template-rows: 25.8fr 23.1fr 23.7fr 27.4fr;
 }
-.question-scenes.is-animated .year-frame {
-  grid-area: 1 / 1;
-  align-items: center;
-  text-align: center;
+@media (min-width: 64rem) {
+  ol.pyramid-rows {
+    grid-template-rows: 25.8fr 23.1fr 23.7fr 27.4fr;
+  }
 }
-.question-scenes.is-animated .year-graphic {
-  max-width: min(20rem, 34svh);
+@media (min-width: 64rem) and (hover: hover) {
+  .pyramid:has(li:hover) .pyramid-shade {
+    opacity: 0.72;
+  }
+  .pyramid:has(li:nth-child(1):hover) .pyramid-shade:nth-child(1),
+  .pyramid:has(li:nth-child(2):hover) .pyramid-shade:nth-child(2),
+  .pyramid:has(li:nth-child(3):hover) .pyramid-shade:nth-child(3),
+  .pyramid:has(li:nth-child(4):hover) .pyramid-shade:nth-child(4) {
+    opacity: 0;
+  }
 }
-.question-scenes.is-animated .year-graphic-wide {
-  max-width: min(40rem, 100%);
+
+/* The refuted advice on fat (FatSection.tsx): a beet line strikes the words
+ * out as they scroll in; finished without scroll timelines or motion. */
+@keyframes strike-out {
+  from {
+    background-size: 0% 2px;
+  }
+  to {
+    background-size: 100% 2px;
+  }
 }
-.question-scenes.is-animated .year-frame > p:nth-of-type(2) {
-  justify-content: center;
+.strike {
+  text-decoration: none;
+  background: linear-gradient(var(--color-beet-500), var(--color-beet-500)) 0 55% / 100% 2px no-repeat;
 }
-.question-scenes.is-animated .year-steps,
-.question-scenes.is-animated .year-hint {
-  display: flex;
+@supports (animation-timeline: view()) {
+  .strike {
+    animation: strike-out linear both;
+    animation-timeline: view();
+    animation-range: entry 100% cover 45%;
+  }
 }
-.question-scenes [data-step][data-active] {
-  background-color: var(--color-beet-300);
+@media (prefers-reduced-motion: reduce) {
+  .strike {
+    animation: none;
+  }
+}
+
+/* Crowd story (CrowdStory.tsx). By default the figures stand side by side
+ * over the finished picture; with motion, script and enough height the stage
+ * sticks while the track scrolls and one figure shows at a time. The media
+ * query is repeated in the component. */
+.crowd-stage {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+}
+.crowd-canvas {
+  height: 28rem;
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 30rem) and (scripting: enabled) {
+  .crowd-track {
+    height: 420svh;
+  }
+  .crowd-stage {
+    position: sticky;
+    top: var(--header-h);
+    height: calc(100svh - var(--header-h));
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--space-lg);
+    padding-block: var(--space-2xl) var(--space-lg);
+  }
+  .crowd-canvas {
+    height: auto;
+  }
+  .crowd-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .crowd-step {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-long) var(--ease-out),
+      transform var(--dur-long) var(--ease-out);
+  }
+  .crowd-legend {
+    opacity: 0;
+    transition: opacity var(--dur-long) var(--ease-out);
+  }
+  [data-step="0"] .crowd-step:nth-child(1),
+  [data-step="1"] .crowd-step:nth-child(2),
+  [data-step="2"] .crowd-step:nth-child(3),
+  [data-step="3"] .crowd-step:nth-child(4),
+  [data-step="3"] .crowd-legend {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 30rem) and (scripting: enabled) and (min-width: 64rem) {
+  .crowd-stage {
+    grid-template: minmax(0, 1fr) / minmax(0, 24rem) minmax(0, 1fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .crowd-canvas {
+    height: 100%;
+  }
+}
+
+/* NOVA groups (NovaSection.tsx): from 1280px each card sticks and the next
+ * slides over it, leaving a strip of every colour on show. */
+@media (min-width: 80rem) and (min-height: 45rem) {
+  .nova-card {
+    position: sticky;
+    top: calc(var(--header-h) + 4rem + var(--i) * 0.75rem);
+    min-height: 27rem;
+    box-shadow: 0 -10px 24px -14px rgb(7 32 39 / 0.35);
+  }
+}
+
+/* Study pictures and energy bars: the bottle fills; a range is striped. */
+@keyframes oil-fill {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.energy-range {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--color-beet-500) 0 3px,
+    var(--color-beet-200) 3px 7px
+  );
+}
+@supports (animation-timeline: view()) {
+  [data-fill] {
+    transform-box: fill-box;
+    animation: oil-fill linear both;
+    animation-timeline: --facts;
+  }
+  /* Each chart draws on its own way in, finished well before mid-screen. */
+  [data-chart] {
+    view-timeline-name: --facts;
+  }
+  [data-chart] :is([data-bar], [data-fill]) {
+    animation-range: entry 50% cover 40%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-fill] {
+    animation: none;
+  }
 }

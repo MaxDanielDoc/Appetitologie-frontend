@@ -18,8 +18,8 @@ interface SiteHeaderProps {
  * Site header (requirement.md 1.1, 1.2): one row on a teal band whose lower
  * edge is the site's layered wave, hanging over the page.
  * Phones/tablets: logo, Contact button and menu button.
- * Desktop (1280px+): logo left, the six menu items, then DE/EN; the Contact
- * button joins from 1440px (below that, contact sits in "About & Contact").
+ * Desktop (1440px+): logo left, the menu without Home, then DE/EN. The Contact
+ * button does not fit there; contact sits in "About & Contact".
  */
 export function SiteHeader({ lang, dict }: SiteHeaderProps) {
   return (
@@ -30,12 +30,12 @@ export function SiteHeader({ lang, dict }: SiteHeaderProps) {
         lineClassName="stroke-tide-300"
       />
       {/* Positioned so the wide Nutrition panel spans the container. */}
-      <div className="relative container flex h-16 items-center gap-2 sm:gap-3 xl:h-[4.5rem] xl:gap-6 2xl:gap-8">
+      <div className="relative container flex h-16 items-center gap-2 sm:gap-3 xl:h-[4.5rem] xl:gap-6">
         <Logo lang={lang} brand={dict.brand} />
         <DesktopNav lang={lang} dict={dict} />
-        <div className="ml-auto flex items-center gap-1 sm:gap-3 xl:ml-0">
-          <LanguageSwitch lang={lang} dict={dict} className="hidden xl:flex" />
-          <Button asChild className="px-3 sm:px-5 xl:hidden min-[90rem]:inline-flex">
+        <div className="ml-auto flex items-center gap-1 sm:gap-3 min-[90rem]:ml-0">
+          <LanguageSwitch lang={lang} dict={dict} className="hidden min-[90rem]:flex" />
+          <Button asChild className="px-3 sm:px-5 min-[90rem]:hidden">
             <Link href={localizedHref(lang, CONTACT_PATH)}>{dict.nav.contact}</Link>
           </Button>
           <MobileMenu lang={lang} dict={dict} />

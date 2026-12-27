@@ -27,14 +27,18 @@ interface DesktopNavProps {
   dict: Dictionary;
 }
 
-// Compact at 1280px so the brand, six items and DE/EN share one row; a
-// little roomier from 1536px.
+// One size at every desktop width: the container stops growing at 1440px,
+// so a larger size above it would only crowd the row.
 const itemBase =
-  "relative h-11 rounded-md bg-transparent data-active:bg-transparent px-2 text-[0.875rem] font-medium whitespace-nowrap text-ink transition-colors hover:bg-tide-200/70 hover:text-tide-900 active:translate-y-px data-open:bg-tide-200/70 data-open:text-tide-800 2xl:px-3 2xl:text-[0.95rem]";
+  "relative h-11 rounded-md bg-transparent data-active:bg-transparent px-2 text-[0.875rem] font-medium whitespace-nowrap text-ink transition-colors hover:bg-tide-200/70 hover:text-tide-900 active:translate-y-px data-open:bg-tide-200/70 data-open:text-tide-800";
 const activeMarker =
-  "text-tide-800 after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:rounded-full after:bg-beet 2xl:after:inset-x-3";
+  "text-tide-800 after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:rounded-full after:bg-beet";
 
-/** The menu in the header's one row from 1280px (xl), on shadcn's NavigationMenu (Radix). */
+/**
+ * The menu in the header's one row from 1440px, on shadcn's NavigationMenu
+ * (Radix). Home is left out here: the logo links home, and seven items do
+ * not fit beside it. Phones, tablets and the footer keep Home.
+ */
 export function DesktopNav({ lang, dict }: DesktopNavProps) {
   const currentPath = toLogicalPath(usePathname());
   const [openItem, setOpenItem] = useState("");
@@ -49,10 +53,10 @@ export function DesktopNav({ lang, dict }: DesktopNavProps) {
       // The root and Radix's wrapper div (relative via an inline style, hence
       // the !important) are made static, so the wide panel
       // positions against the header's container and spans it.
-      className="static hidden min-w-0 max-w-none flex-1 justify-center xl:flex [&>div]:static!"
+      className="static hidden min-w-0 max-w-none flex-1 justify-center min-[90rem]:flex [&>div]:static!"
     >
-      <NavigationMenuList className="gap-0.5 2xl:gap-1">
-        {PRIMARY_NAV.map((item) => {
+      <NavigationMenuList className="gap-0.5">
+        {PRIMARY_NAV.filter((item) => item.key !== "home").map((item) => {
           const label = dict.nav[item.key];
           const active = isItemActive(item, currentPath);
           const tone = active ? activeMarker : "";

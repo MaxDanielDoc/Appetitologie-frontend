@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import portrait from "@/assets/images/dr-med-max-dienel-portrait.jpg";
-import { BigQuestion } from "@/components/home/BigQuestion";
 import { CommunityBand } from "@/components/home/CommunityBand";
 import { DoctorPortrait } from "@/components/home/DoctorPortrait";
-import { FactsSection } from "@/components/home/FactsSection";
+import { FoodHistory } from "@/components/home/FoodHistory";
 import { HealthSection } from "@/components/home/HealthSection";
 import { Hero } from "@/components/home/Hero";
+import { InteractiveFactStats } from "@/components/home/InteractiveFactStats";
 import { KnowledgeTeasers } from "@/components/home/KnowledgeTeasers";
 import { ABOUT_PATH } from "@/config/home";
 import { isPublished } from "@/config/published";
@@ -50,7 +50,12 @@ export async function generateMetadata({
  * WebSite entity for both languages (same @id, same root url); the Person
  * links to the about page only once that page is published (config/published.ts).
  */
-function homeJsonLd(lang: Locale, qualifications: string[]) {
+function homeJsonLd(
+  lang: Locale,
+  qualifications: string[],
+  meta: { title: string; description: string },
+) {
+  const pageUrl = new URL(localizedHref(lang, "/"), siteUrl).href;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -61,6 +66,20 @@ function homeJsonLd(lang: Locale, qualifications: string[]) {
         name: "Appetitologie",
         inLanguage: [...locales],
         publisher: { "@id": `${siteUrl.origin}/#dr-max-dienel` },
+      },
+      {
+        "@type": "MedicalWebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: meta.title,
+        description: meta.description,
+        inLanguage: lang,
+        isPartOf: { "@id": `${siteUrl.origin}/#website` },
+        author: { "@id": `${siteUrl.origin}/#dr-max-dienel` },
+        about: [
+          { "@type": "Thing", name: lang === "de" ? "Hochverarbeitete Lebensmittel (UPF)" : "Ultra-processed food (UPF)" },
+          { "@type": "Thing", name: lang === "de" ? "Ernährungsmedizin" : "Nutritional medicine" },
+        ],
       },
       {
         "@type": "Person",
@@ -86,20 +105,28 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { home } = dict;
 
   return (
-    <main id="main" tabIndex={-1} className="flex-1 outline-none">
+    <main id="main" tabIndex={-1} className="flex-1 bg-night text-night-ink-2 outline-none">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(homeJsonLd(lang, home.doctor.qualifications)),
+          __html: serializeJsonLd(
+            homeJsonLd(lang, home.doctor.qualifications, home.meta),
+          ),
         }}
       />
-      <Hero lang={lang} hero={home.hero} />
-      <FactsSection lang={lang} facts={home.facts} />
-      <BigQuestion lang={lang} question={home.question} experiment={home.experiment} />
-      <DoctorPortrait lang={lang} doctor={home.doctor} />
+      <Hero lang={lang} hero={home.hero} doctor={home.doctor} />
+      <InteractiveFactStats
+        lang={lang}
+        hero={home.hero}
+        facts={home.facts}
+        question={home.question}
+      />
+      <DoctorPortrait lang={lang} doctor={home.doctor} variant="intro" />
       <HealthSection lang={lang} healthy={home.healthy} />
       <KnowledgeTeasers lang={lang} knowledge={home.knowledge} />
-      <CommunityBand lang={lang} community={home.community} updatedLabel={home.updated} />
+      <FoodHistory lang={lang} history={home.experiment.history} />
+      <DoctorPortrait lang={lang} doctor={home.doctor} variant="story" />
+      <CommunityBand lang={lang} community={home.community} />
     </main>
   );
 }

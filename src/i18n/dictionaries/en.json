@@ -62,9 +62,10 @@
       "description": "Dr. med. Max Dienel shows what ultra-processed food does to our health and our children's, and which conditions a change of diet can improve."
     },
     "hero": {
+      "eyebrow": "FACTS · CONSEQUENCES · NEW PATHS",
       "title": "The Global Nutrition Experiment",
       "lead": "How ultra-processed foods (UPF) harm our health.",
-      "primary": "See the facts",
+      "primary": "To the facts",
       "secondary": "Join the community",
       "images": [
         "Ice cream cones with colourful scoops and sprinkles lying on a white table",
@@ -74,8 +75,13 @@
       ]
     },
     "facts": {
+      "kicker": "The Evidence",
       "title": "Ready meals, sweets, soft drinks and snacks now dominate our diet",
+      "summary": "Ready meals, sweets, soft drinks and snacks dominate our diet today. A large review of studies with almost ten million participants shows: people who eat a lot of UPF fall ill more often – among other things with heart disease, depression and anxiety disorders and die earlier.",
+      "sourcesLine": "Sources: (1) Lane MM et al., BMJ 2024; (2) Hall KD et al., Cell Metabolism 2019",
       "lead": "What does this mean for our health, and for the health of our children?",
+      "consent": "Nobody ever agreed to this experiment.",
+      "consentRest": "And yet almost all of humanity is taking part in it.",
       "figures": [
         {
           "value": "> 50%",
@@ -83,7 +89,7 @@
         },
         {
           "value": "32",
-          "text": "health problems for which a high UPF intake is linked to a higher risk"
+          "text": "diseases occur more often on a UPF-rich diet"
         },
         {
           "value": "≈ 500 kcal",
@@ -101,7 +107,6 @@
           "label": "32 of 45 health outcomes examined were linked to a higher UPF intake"
         },
         "weight": {
-          "detail": "Weight change after 14 days on each diet, 20 adults",
           "upf": "Ultra-processed diet",
           "unprocessed": "Unprocessed diet",
           "gain": "+0.9 kg",
@@ -140,28 +145,8 @@
       }
     },
     "question": {
-      "consent": "Nobody ever consented to this experiment.",
-      "consentRest": "And yet almost all of humanity is now taking part in it.",
       "intro": "The unspoken research question is:",
-      "title": "How much ultra-processed industrial food can the individual withstand, and how much can humanity?",
-      "frames": [
-        {
-          "zoom": "The whole year",
-          "unit": "days",
-          "note": "Almost the entire year."
-        },
-        {
-          "zoom": "Zoomed in: the last 48 hours",
-          "unit": "days",
-          "note": "Agriculture fills 1.8 of these 2 days."
-        },
-        {
-          "zoom": "Zoomed in: the last hour",
-          "unit": "minutes",
-          "note": "The last 39 minutes of the year."
-        }
-      ],
-      "scrollHint": "Scroll to zoom in"
+      "title": "How much industrially ultra-processed food can the individual tolerate – and how much can humanity?"
     },
     "experiment": {
       "title": "Two million years in one year",
@@ -198,16 +183,40 @@
           "text": "Old and new family photos, Dr. Max Dienel’s own included."
         }
       ],
-      "link": "Go to the experiment"
+      "link": "Go to the experiment",
+      "history": {
+        "title": "How has our food changed?",
+        "lead": "From early ways of eating to the modern food industry. Discover how human eating habits have changed over the course of history:",
+        "intro": "Humanity has …",
+        "unit": "years",
+        "rows": [
+          {
+            "value": "2,000,000",
+            "text": "of experience with a Stone Age diet as hunter-gatherers"
+          },
+          {
+            "value": "10,000",
+            "text": "of experience with whole foods as settled farmers"
+          },
+          {
+            "value": "170",
+            "text": "of experience with industrially processed foods (UPF)"
+          }
+        ],
+        "only": "Only",
+        "link": "Our nutritional history",
+        "tooThin": "At the scale of human history, these years are too thin to see."
+      }
     },
     "healthy": {
-      "title": "Relieving symptoms, getting healthy",
+      "kicker": "Clinical Practice",
+      "title": "Ease your symptoms – get healthy",
       "lead": "Opt out of the global nutrition experiment: I will show you which diseases you can improve by changing your diet.",
-      "legendTitle": "For each topic, you can see at a glance what a recommendation is based on:",
+      "legendTitle": "For every topic you can see at a glance what a recommendation is based on:",
       "levels": [
         {
           "name": "Well established",
-          "text": "large, robust studies (evidence based)"
+          "text": "large, robust studies"
         },
         {
           "name": "Early evidence",
@@ -219,7 +228,7 @@
         },
         {
           "name": "Alternative medicine",
-          "text": "from experiential medicine (experience based)"
+          "text": "from empirical medicine"
         }
       ],
       "show": "Show conditions",
@@ -227,21 +236,22 @@
       "all": "View all conditions and topics",
       "conditions": {
         "osteoarthritis": "Reducing joint and back pain",
-        "atherosclerosis": "Slowing down hardening of the arteries",
-        "weightLoss": "Losing weight healthily, for good",
-        "vitaminD": "Recognising and correcting vitamin D deficiency",
+        "atherosclerosis": "Slowing hardening of the arteries",
+        "weightLoss": "Losing weight healthily – for good",
+        "vitaminD": "Detecting and correcting vitamin D deficiency",
         "immune": "Strengthening the immune system",
-        "dementia": "Brain food: preventing and improving Alzheimer's disease",
+        "dementia": "Brain food: preventing and improving Alzheimer’s",
         "cancer": "Ketogenic diet in cancer",
-        "adhd": "Nutrition in ADHD: what helps?",
-        "infant": "Dietary recommendations for pregnant women, breastfeeding mothers and infants",
-        "fitVital": "Staying fit in old age: preventing malnutrition"
+        "adhd": "Nutrition for ADHD – what helps?",
+        "infant": "Pregnancy, breastfeeding and infants",
+        "fitVital": "Staying fit in old age – preventing malnutrition"
       },
       "imageAlt": "Anatomical model of the human back showing the muscles along the spine and shoulders"
     },
     "doctor": {
+      "kicker": "THE PHYSICIAN",
       "name": "Dr. med. Max Dienel",
-      "text": "Internist, geriatrician and specialist in nutritional medicine, practising medicine for almost 40 years. I have witnessed diet-related diseases rise steadily. And I have seen how much patients can achieve themselves when they change their diet.",
+      "text": "Internist, geriatrician and nutritional physician – practising medicine for almost 40 years. I have seen diet-related diseases rise steadily. And how much patients can achieve themselves when they change their diet.",
       "qualificationsLabel": "Qualifications",
       "qualifications": [
         "Internist",
@@ -251,37 +261,50 @@
       ],
       "link": "More about me",
       "imageAlt": "Dr. med. Max Dienel wearing glasses and a white doctor's coat",
-      "title": "About Dr. med. Max Dienel"
+      "title": "About Dr. med. Max Dienel",
+      "storyTitle": "Why this topic matters so much to me.",
+      "storyLead": "My medical experience, my motivation and the questions that led me to this initiative.",
+      "storyLink": "My story",
+      "byline": {
+        "by": "A project by",
+        "qualifications": "Internist, geriatrician and nutritional physician",
+        "yearsPrefix": "almost",
+        "years": "40",
+        "yearsLabel": "years as a doctor"
+      }
     },
     "knowledge": {
       "recommendations": {
-        "title": "Dietary recommendations",
-        "subtitle": "Real food instead of industrial fare",
-        "text": "How to stay healthy in the long term.",
+        "kicker": "What can I change today?",
+        "title": "The dietary recommendations",
+        "subtitle": "Real food instead of industrial food",
+        "text": "How to stay healthy in the long run.",
         "link": "To the recommendations",
-        "imageAlt": "Food pyramid: vegetables, fruit and oil at the base, then fish, meat, eggs and dairy, then grains, with sweets on top"
+        "imageAlt": "Poster of the Dietary Guidelines for Americans 2026: an upside-down pyramid with protein, dairy, healthy fats, vegetables and fruit at the top and whole grains at the tip"
       },
       "generations": {
-        "title": "Long-term effects of UPF across generations",
+        "kicker": "The central question",
+        "title": "Long-term effects of ultra-processed foods (UPF) across generations",
         "subtitle": "What we eat also affects our children and grandchildren",
-        "text": "Animal studies show that dietary influences can be passed on to offspring through epigenetic changes. Numerous indications suggest that UPF also harms future generations. A topic that has so far received little attention.",
-        "link": "More on the long-term effects",
+        "text": "Animal studies show that dietary influences can be passed on to offspring through epigenetic changes. There is considerable evidence that UPF also harm future generations. A topic that has so far received little attention.",
+        "link": "Learn more",
         "photoAlt": "Old family photo: a young man with glasses, a man in a suit and an elderly man sitting together in a living room"
       }
     },
     "community": {
-      "title": "Join the community",
-      "text": "Help make the long-term consequences of ultra-processed food known. For now, the newsletter is our community: new findings and articles by e-mail.",
-      "link": "Subscribe to the newsletter"
-    },
-    "updated": "Last updated"
+      "kicker": "Take Action",
+      "title": "Making a difference together: Become active as a UPF Educator",
+      "who": "Who are the UPF Educators?",
+      "join": "Join the UPF Educators community",
+      "contact": "Contact"
+    }
   },
   "footer": {
     "address": "Bahnhofstr. 107b, Neuburg a.d. Donau",
     "impressum": "Legal notice",
     "privacy": "Privacy policy",
     "copyrightOwner": "Dr. med. Max Dienel",
-    "references": "References",
-    "disclaimer": "The content of this website is for general information only and does not replace an individual medical examination or consultation."
+    "disclaimer": "The content of this website is for general information only and does not replace an individual medical examination or consultation.",
+    "asOf": "As of"
   }
 }

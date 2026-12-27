@@ -95,6 +95,49 @@ export const SOURCES = {
     published: "Accessed 21 November 2026",
     href: "https://humanorigins.si.edu/human-characteristics/humans-change-world",
   },
+  /* Dietary recommendations page; citations checked against Crossref on 2026-12-07. */
+  monteiro2010: {
+    authors: "Monteiro CA, Levy RB, Claro RM, Castro IRR, Cannon G",
+    title:
+      "A new classification of foods based on the extent and purpose of their processing",
+    published: "Cadernos de Saúde Pública 2010;26(11):2039-2049",
+    href: "https://doi.org/10.1590/s0102-311x2010001100005",
+  },
+  predimed2018: {
+    authors: "Estruch R, Ros E, Salas-Salvadó J, et al.",
+    title:
+      "Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts",
+    published: "New England Journal of Medicine 2018;378(25):e34",
+    href: "https://doi.org/10.1056/NEJMoa1800389",
+  },
+  ke2024: {
+    authors: "Ke Y, Fan H, Zhao Y, et al.",
+    title:
+      "Olive oil intake and cardiovascular disease, cancer, and all-cause mortality: a systematic review and dose-response meta-analysis of prospective cohort studies",
+    published: "Food & Function 2024;15(9):4668-4681",
+    href: "https://doi.org/10.1039/d3fo05246j",
+  },
+  pure2017: {
+    authors: "Dehghan M, Mente A, Zhang X, et al.",
+    title:
+      "Associations of fats and carbohydrate intake with cardiovascular disease and mortality in 18 countries from five continents (PURE): a prospective cohort study",
+    published: "The Lancet 2017;390(10107):2050-2062",
+    href: "https://doi.org/10.1016/S0140-6736(17)32252-3",
+  },
+  sydney2013: {
+    authors: "Ramsden CE, Zamora D, Leelarthaepin B, et al.",
+    title:
+      "Use of dietary linoleic acid for secondary prevention of coronary heart disease and death: evaluation of recovered data from the Sydney Diet Heart Study and updated meta-analysis",
+    published: "BMJ 2013;346:e8707",
+    href: "https://doi.org/10.1136/bmj.e8707",
+  },
+  minnesota2016: {
+    authors: "Ramsden CE, Zamora D, Majchrzak-Hong S, et al.",
+    title:
+      "Re-evaluation of the traditional diet-heart hypothesis: analysis of recovered data from Minnesota Coronary Experiment (1968-73)",
+    published: "BMJ 2016;353:i1246",
+    href: "https://doi.org/10.1136/bmj.i1246",
+  },
 } as const satisfies Record<string, Source>;
 
 export type SourceKey = keyof typeof SOURCES;

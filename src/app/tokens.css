@@ -1,59 +1,99 @@
-/* Design tokens: the brand palette (approved 2026-11-20) under the project's
- * names and Hallmark's names, plus Hallmark's shared type, spacing and motion scale. */
+/* Design tokens: Authentic medical & nutrition editorial palette.
+ * Alternates deep organic charcoal-forest (#121614) with warm parchment
+ * cream (#f6f2e9) for genuine readability and editorial rhythm.
+ * Whole-food trust: botanical sage-emerald (#2f7d57 / #4fa37a).
+ * UPF warning signal: warm terracotta-vermilion (#c94e2c / #e0633e).
+ * Historical/citation warmth: harvest gold (#d6a656). */
 @theme static {
-  /* Brand palette, project names */
-  --color-paper: #f5f7f4;
-  --color-paper-raised: #fbfcfa;
-  --color-ink: #1e2826;
-  --color-ink-muted: #55625f;
-  --color-teal: #1b5f6e;
-  --color-teal-deep: #103f49;
-  --color-teal-wash: #e3eeef;
-  --color-beet: #8a2e4a;
-  --color-line: #d8deda;
+  /* Core editorial surfaces & inks */
+  --color-paper: #f6f2e9;
+  --color-paper-raised: #fdfbf7;
+  --color-ink: #16201a;
+  --color-ink-muted: #4b5850;
+  --color-teal: #236b4b;
+  --color-teal-deep: #154530;
+  --color-teal-wash: #e4efe8;
+  --color-beet: #b84222;
+  --color-line: #dad3c5;
 
-  /* Shades. Teal is the anchor (600 = brand teal, 800 = teal-deep); it
-   * carries surfaces in a few deliberate places (posture: committed).
-   * Beet is the one signal, kept rare. */
-  /* Fields: the surfaces the committed posture paints (Hallmark craft § 2). */
-  --color-field: #dcecec;
-  --color-field-deep: #0c323a;
-  --color-field-ink: #072027;
+  /* Fields for dark & light bands */
+  --color-field: #e4efe8;
+  --color-field-deep: #121614;
+  --color-field-ink: #0c0f0d;
 
-  --color-tide-50: #eef6f6;
-  --color-tide-100: #d9ebec;
-  --color-tide-200: #b5d7da;
-  --color-tide-300: #86bcc2;
-  --color-tide-400: #529aa4;
-  --color-tide-500: #2f7c88;
-  --color-tide-600: #1b5f6e;
-  --color-tide-700: #164f5c;
-  --color-tide-800: #103f49;
-  --color-tide-900: #0c323a;
-  --color-tide-950: #072027;
-  --color-beet-50: #fbf2f5;
-  --color-beet-100: #f4dde5;
-  --color-beet-200: #e8b9c8;
-  --color-beet-300: #d68aa3;
-  --color-beet-400: #bd5e7d;
-  --color-beet-500: #a3405f;
-  --color-beet-600: #8a2e4a;
-  --color-beet-700: #6e2440;
-  --color-beet-800: #551c31;
+  /* Botanical Sage / Forest scale (mapped to existing tide-* utilities for full compatibility) */
+  --color-tide-50: #eff5f1;
+  --color-tide-100: #d9e8df;
+  --color-tide-200: #b2d1bf;
+  --color-tide-300: #7eb395;
+  --color-tide-400: #4fa37a;
+  --color-tide-500: #2f7d57;
+  --color-tide-600: #236b4b;
+  --color-tide-700: #1b543b;
+  --color-tide-800: #154530;
+  --color-tide-900: #0f3022;
+  --color-tide-950: #0a2017;
 
-  /* Hallmark roles, filled from the brand. Hallmark's accent and muted are
-   * renamed signal and ink-3: shadcn uses those two names for surfaces. */
-  --color-paper-2: #ebf0ec;
-  --color-paper-3: #e0e8e3;
-  --color-paper-4: #d3ddd7;
-  --color-ink-2: #34413e;
-  --color-ink-3: #55625f;
-  --color-rule: #d8deda;
-  --color-signal: #1b5f6e;
-  --color-signal-ink: #f5f7f4;
-  --color-focus: #8a2e4a;
+  /* Warm Terracotta / Vermilion scale (mapped to existing beet-* utilities) */
+  --color-beet-50: #fdf3ef;
+  --color-beet-100: #f9dfd5;
+  --color-beet-200: #f1bca8;
+  --color-beet-300: #e79173;
+  --color-beet-400: #de6e49;
+  --color-beet-500: #bb4725;
+  --color-beet-600: #a83c1f;
+  --color-beet-700: #852e18;
+  --color-beet-800: #662313;
+
+  /* Editorial neutrals */
+  --color-paper-2: #ede7db;
+  --color-paper-3: #e3dbcc;
+  --color-paper-4: #d4cab7;
+  --color-ink-2: #2d3932;
+  --color-ink-3: #4b5850;
+  --color-rule: #dad3c5;
+  --color-signal: #236b4b;
+  --color-signal-ink: #f6f2e9;
+  --color-focus: #c94e2c;
   --color-error: oklch(52% 0.19 27);
   --color-success: oklch(50% 0.12 150);
+
+  /* Night bands (home page). Roles, not hues: palettes.css swaps the values. */
+  --color-night: #121614;
+  --color-night-deep: #0c0f0d;
+  --color-night-raised: #19201c;
+  --color-night-inset: #222b25;
+  --color-night-line: #2a352e;
+  --color-night-line-strong: #2e3b33;
+  --color-night-ink: #faf6ee;
+  --color-night-ink-2: #f4f0e8;
+  --color-night-muted: #b9c2ba;
+  --color-night-faint: #9aa89e;
+  /* UPF warning: fills (alert), figures on night (alert-text), text on a fill (on-alert) */
+  --color-alert: #c04a28;
+  --color-alert-text: #e0633e;
+  --color-alert-strong: #a83c1f;
+  --color-alert-soft: #f19b7e;
+  --color-alert-night: #261a16;
+  --color-on-alert: #fffaf5;
+  --color-gold: #e0b46b;
+  /* Whole food: the positive counterpart */
+  --color-leaf: #4fa37a;
+  --color-leaf-strong: #62b88c;
+  --color-leaf-soft: #8ad1ad;
+  --color-leaf-deep: #2f7d57;
+  --color-leaf-night: #154530;
+  --color-leaf-night-2: #133827;
+  --color-leaf-pale: #b2d1bf;
+  --color-leaf-wash: #e4efe8;
+  --color-on-leaf: #0e1511;
+  /* Hero over photography: always a dark scrim, even when the bands are light */
+  --color-hero: #121614;
+  --color-hero-raised: #19201c;
+  --color-hero-ink: #faf6ee;
+  --color-hero-ink-2: #f4f0e8;
+  --color-hero-accent: #e0633e;
+  --color-hero-gold: #e0b46b;
 
   /* Type scale (1.25 ratio from a 16px body) */
   --text-xs: 0.8125rem;
@@ -74,16 +114,14 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
   --radius-card: 4px;
-  /* Large tinted panels (pull statement, newsletter band): rounder than cards,
-   * the plate's softness one nesting level up. */
-  --radius-panel: 2rem;
+  --radius-panel: 1.75rem;
   --radius-pill: 999px;
   --tracking-display: -0.02em;
 
-  /* Elevation: short offset shadows tinted toward the deep teal (gate 48, F24) */
-  --shadow-popover: 0 6px 14px -6px rgb(16 63 73 / 0.22);
-  --shadow-panel: 0 10px 20px -12px rgb(16 63 73 / 0.28);
-  --shadow-raise: 0 1px 2px rgb(16 63 73 / 0.06), 0 8px 16px -10px rgb(16 63 73 / 0.18);
+  /* Grounded organic shadows */
+  --shadow-popover: 0 8px 20px -8px rgb(12 15 13 / 0.22);
+  --shadow-panel: 0 18px 40px -18px rgb(12 15 13 / 0.32);
+  --shadow-raise: 0 2px 6px rgb(12 15 13 / 0.06), 0 12px 24px -14px rgb(12 15 13 / 0.16);
 }
 
 :root {
@@ -103,9 +141,9 @@
   --container: 1440px;
   --gutter: 64px;
   --gap-columns: 32px;
-  --section-gap-s: 120px;
-  --section-gap: 144px;
-  --section-gap-l: 176px;
+  --section-gap-s: 96px;
+  --section-gap: 112px;
+  --section-gap-l: 136px;
   --z-base: 1;
   --z-raised: 10;
   --z-dropdown: 100;
@@ -116,7 +154,6 @@
   --z-tooltip: 600;
   --rule-hair: 1px;
   --display-weight: 600;
-  /* Header height: one row, 64px; 72px from 1280px (the wave hangs below it) */
   --header-h: 64px;
 }
 
@@ -128,17 +165,17 @@
 @media (max-width: 60rem) {
   :root {
     --gutter: 24px;
-    --section-gap-s: 80px;
-    --section-gap: 96px;
-    --section-gap-l: 120px;
+    --section-gap-s: 64px;
+    --section-gap: 80px;
+    --section-gap-l: 96px;
   }
 }
 @media (max-width: 40rem) {
   :root {
     --gutter: 16px;
-    --section-gap-s: 56px;
-    --section-gap: 72px;
-    --section-gap-l: 96px;
+    --section-gap-s: 48px;
+    --section-gap: 56px;
+    --section-gap-l: 72px;
     --gap-columns: 16px;
   }
 }

@@ -33,7 +33,7 @@ const rowClass =
   "flex flex-1 items-center py-4 text-left text-lg font-medium transition-colors hover:text-tide-600 active:translate-y-px";
 
 /**
- * Phones and tablets (below 1280px): shadcn's Sheet (Radix Dialog) gives the
+ * Phones and tablets (below 1440px): shadcn's Sheet (Radix Dialog) gives the
  * focus trap, scroll lock, Escape and the overlay.
  */
 export function MobileMenu({ lang, dict }: MobileMenuProps) {
@@ -44,7 +44,7 @@ export function MobileMenu({ lang, dict }: MobileMenuProps) {
   // Close if the viewport grows into the desktop layout while open.
   useEffect(() => {
     if (!open) return;
-    const desktop = window.matchMedia("(min-width: 80rem)");
+    const desktop = window.matchMedia("(min-width: 90rem)");
     const onChange = (event: MediaQueryListEvent) => {
       if (event.matches) setOpen(false);
     };
@@ -65,7 +65,7 @@ export function MobileMenu({ lang, dict }: MobileMenuProps) {
           variant="ghost"
           size="icon"
           aria-label={dict.a11y.openMenu}
-          className="hover:bg-tide-200/70 aria-expanded:bg-tide-200/70 xl:hidden"
+          className="hover:bg-tide-200/70 aria-expanded:bg-tide-200/70 min-[90rem]:hidden"
         >
           <MenuIcon className="size-6" aria-hidden="true" />
         </Button>

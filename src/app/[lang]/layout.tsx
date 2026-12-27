@@ -3,13 +3,17 @@ import { Atkinson_Hyperlegible_Next, Literata } from "next/font/google";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header/SiteHeader";
 import { SiteFooter } from "@/components/site-footer/SiteFooter";
+import { PalettePreview } from "@/components/palette/PalettePreview";
+import { isPalettePreviewEnabled, paletteInitScript } from "@/config/palettes";
 import { isLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { siteUrl } from "@/lib/site";
 import "../globals.css";
 
+// German and English need only the latin subset (it covers ä ö ü ß and the
+// typographic quotes and dashes); latin-ext would double the preloaded fonts.
 const literata = Literata({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   axes: ["opsz"],
   variable: "--font-literata",
   display: "swap",
@@ -19,7 +23,7 @@ const literata = Literata({
 // adjusted fallback we use display "optional": the preloaded font is used if
 // ready, otherwise the fallback stays. Either way text never swaps (no CLS, H1).
 const atkinson = Atkinson_Hyperlegible_Next({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-atkinson",
   display: "optional",
   adjustFontFallback: false,
@@ -53,6 +57,7 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   const dict = getDictionary(lang);
+  const palettePreview = isPalettePreviewEnabled();
 
   return (
     // suppressHydrationWarning: browser translation (e.g. Chrome Translate)
@@ -63,6 +68,12 @@ export default async function RootLayout({
       className={`${literata.variable} ${atkinson.variable} h-full overflow-x-clip`}
       suppressHydrationWarning
     >
+      {palettePreview && (
+        <head>
+          {/* Applies the previewed palette before first paint (no flash). */}
+          <script dangerouslySetInnerHTML={{ __html: paletteInitScript }} />
+        </head>
+      )}
       <body className="flex min-h-full flex-col overflow-x-clip">
         <a
           href="#main"
@@ -73,6 +84,7 @@ export default async function RootLayout({
         <SiteHeader lang={lang} dict={dict} />
         {children}
         <SiteFooter lang={lang} dict={dict} />
+        {palettePreview && <PalettePreview lang={lang} />}
       </body>
     </html>
   );
