@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "color-expert": {
+      "commit": "5bf7c7704d56bccc6aeea38c36bcf449abe56a6c",
+      "computedHash": "3a9c503277b6e29765655879003748019e10a7da1264963813f5268ac0d1f283",
+      "skillPath": "SKILL.md",
+      "source": "meodai/skill.color-expert",
+      "sourceType": "github"
+    },
+    "color-palette": {
+      "commit": "2df69fdb141ecf39a41c157071551193d2081d6d",
+      "computedHash": "061e77ae647a2247010015039cd69702048e4b9abfa9c40361519c9787dba8a6",
+      "skillPath": "skills/color-palette/SKILL.md",
+      "source": "NickCrew/Claude-Cortex",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
