@@ -27,7 +27,7 @@ export function Hero({ lang, hero, doctor }: HeroProps) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[88svh] items-center overflow-hidden bg-hero text-hero-ink-2"
     >
-      <HeroUpfBackdrop />
+      <HeroUpfBackdrop labels={hero.slides} />
 
       <div className="relative z-20 container py-20 lg:py-28 [@media(min-width:1024px)_and_(max-height:820px)]:pt-[4.25rem] [@media(min-width:1024px)_and_(max-height:820px)]:pb-8">
         <div className="mx-auto max-w-[68rem] text-center">

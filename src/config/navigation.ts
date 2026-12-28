@@ -70,6 +70,8 @@ export interface PrimaryNavItem {
   key: NavKey;
   path: string;
   panel?: PanelId;
+  /** Shown as a button in the header menus. */
+  button?: boolean;
 }
 
 /** The main menu, in order. Dietary recommendations is its own item (client draft 9). */
@@ -79,8 +81,8 @@ export const PRIMARY_NAV: readonly PrimaryNavItem[] = [
   { key: "nutritionHealth", path: NUTRITION_SECTION_PATH, panel: "nutrition" },
   { key: "recommendations", path: RECOMMENDATIONS_PATH },
   { key: "knowledge", path: KNOWLEDGE_PATH, panel: "knowledge" },
-  { key: "consultation", path: "/beratung" },
   { key: "aboutContact", path: "/ueber-dr-dienel", panel: "about" },
+  { key: "consultation", path: "/beratung", button: true },
 ];
 
 /**

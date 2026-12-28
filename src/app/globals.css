@@ -270,6 +270,15 @@ body {
   .hero-monitor__pulse { display: none; }
 }
 
+/* Home: the sections below the hero skip layout and paint until they near
+ * the viewport (faster first render on phones). Their HTML is unchanged, so
+ * search engines and screen readers get all of it; `auto` remembers each
+ * section's real height once rendered, so the page does not jump. */
+.home-main > section:not(:first-of-type) {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 900px;
+}
+
 /* Hero byline (HeroByline.tsx): the physician's credit rises in once the
  * capsule title has settled; a ring round his portrait pulses on the same
  * 3.2s beat as the ECG trace's pulse, so the heartbeat runs into him. */

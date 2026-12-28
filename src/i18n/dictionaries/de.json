@@ -66,6 +66,7 @@
       "title": "Das globale Ernährungs-Experiment",
       "lead": "Wie hochverarbeitete Lebensmittel (UPF) unserer Gesundheit schaden.",
       "primary": "Zu den Fakten",
+      "slides": {"label": "Hintergrundbilder", "show": "Bild {n} von {total} zeigen"},
       "secondary": "Der Community beitreten",
       "images": [
         "Eiswaffeln mit bunten Kugeln und Streuseln auf einem weißen Tisch",
@@ -288,6 +289,7 @@
         "subtitle": "Was wir essen, betrifft auch unsere Kinder und Enkel",
         "text": "Tierversuche zeigen: Ernährungseinflüsse können über epigenetische Veränderungen an Nachkommen weitergegeben werden. Zahlreiche Hinweise sprechen dafür, dass UPF auch kommende Generationen schädigen. Ein bisher kaum beachtetes Thema.",
         "link": "Mehr erfahren",
+        "linkContext": "über die Langzeitfolgen über Generationen",
         "photoAlt": "Altes Familienfoto: ein junger Mann mit Brille, ein Mann im Anzug und ein älterer Mann sitzen zusammen im Wohnzimmer"
       }
     },

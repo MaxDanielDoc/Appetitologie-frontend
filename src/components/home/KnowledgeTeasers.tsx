@@ -95,6 +95,8 @@ export function KnowledgeTeasers({ lang, knowledge }: KnowledgeTeasersProps) {
               >
                 <Link href={localizedHref(lang, GENERATIONS_PATH)}>
                   {gen.link}
+                  {/* Visible text stays the client's; the name says where it goes. */}
+                  <span className="sr-only"> {gen.linkContext}</span>
                   <ArrowRightIcon
                     aria-hidden="true"
                     className="size-4 transition-transform duration-200 group-hover/button:translate-x-0.5"

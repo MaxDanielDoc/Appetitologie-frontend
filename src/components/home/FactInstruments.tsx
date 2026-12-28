@@ -50,7 +50,7 @@ export function CalorieBeaker({
   const otherMid = B_TOP + ((1 - share) * B_H) / 2;
 
   return (
-    <figure role="img" aria-label={ariaLabel} className="flex w-full items-stretch">
+    <div role="img" aria-label={ariaLabel} className="flex w-full items-stretch">
       <svg
         viewBox={`0 0 184 ${B_VIEW_H}`}
         aria-hidden="true"
@@ -126,7 +126,7 @@ export function CalorieBeaker({
           </span>
         </p>
       </div>
-    </figure>
+    </div>
   );
 }
 
@@ -271,7 +271,7 @@ export function WeightBalance({ progress, heavy, light, ariaLabel }: WeightBalan
   const dy = r2(ARM * Math.sin(r));
 
   return (
-    <figure role="img" aria-label={ariaLabel} className="w-full">
+    <div role="img" aria-label={ariaLabel} className="w-full">
       <svg viewBox={`0 0 ${W} 205`} aria-hidden="true" className="block w-full overflow-visible">
         {/* stand */}
         <path d={`M${PX - 54} 202 L${PX - 40} 188 H${PX + 40} L${PX + 54} 202 Z`} className="fill-night-line-strong" />
@@ -294,10 +294,10 @@ export function WeightBalance({ progress, heavy, light, ariaLabel }: WeightBalan
         <circle cx={PX} cy={PY} r="8" className="fill-gold" />
         <circle cx={PX} cy={PY} r="3" className="fill-night-raised" />
       </svg>
-      <figcaption aria-hidden="true" className="mt-2 grid grid-cols-2 text-center text-[length:var(--text-sm)] font-semibold">
+      <p aria-hidden="true" className="mt-2 grid grid-cols-2 text-center text-[length:var(--text-sm)] font-semibold">
         <span className="text-alert-soft">{heavy.label}</span>
         <span className="text-leaf-soft">{light.label}</span>
-      </figcaption>
-    </figure>
+      </p>
+    </div>
   );
 }

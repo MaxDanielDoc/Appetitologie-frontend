@@ -30,9 +30,12 @@ interface DesktopNavProps {
 // One size at every desktop width: the container stops growing at 1440px,
 // so a larger size above it would only crowd the row.
 const itemBase =
-  "relative h-11 rounded-md bg-transparent data-active:bg-transparent px-2 text-[0.875rem] font-medium whitespace-nowrap text-ink transition-colors hover:bg-tide-200/70 hover:text-tide-900 active:translate-y-px data-open:bg-tide-200/70 data-open:text-tide-800";
+  "relative h-11 rounded-md bg-transparent data-active:bg-transparent px-1.5 text-[0.9375rem] font-semibold whitespace-nowrap text-ink transition-colors hover:bg-tide-200/70 hover:text-tide-900 active:translate-y-px data-open:bg-tide-200/70 data-open:text-tide-800";
+// Consultation: a filled button in the site's accent, set apart from the links.
+const buttonItem =
+  "ml-1.5 inline-flex h-10 items-center rounded-full bg-alert px-4 text-[0.9375rem] font-semibold whitespace-nowrap text-on-alert shadow-raise transition-colors hover:bg-alert-strong active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-alert aria-[current]:ring-2 aria-[current]:ring-alert/40 aria-[current]:ring-offset-2 aria-[current]:ring-offset-field";
 const activeMarker =
-  "text-tide-800 after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:rounded-full after:bg-beet";
+  "text-tide-800 after:absolute after:inset-x-1.5 after:bottom-1 after:h-0.5 after:rounded-full after:bg-beet";
 
 /**
  * The menu in the header's one row from 1440px, on shadcn's NavigationMenu
@@ -69,7 +72,7 @@ export function DesktopNav({ lang, dict }: DesktopNavProps) {
                   <Link
                     href={localizedHref(lang, item.path)}
                     aria-current={exact ? "page" : active ? "true" : undefined}
-                    className={cn(itemBase, "inline-flex items-center", tone)}
+                    className={item.button ? buttonItem : cn(itemBase, "inline-flex items-center", tone)}
                   >
                     {label}
                   </Link>

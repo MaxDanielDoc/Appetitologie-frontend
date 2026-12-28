@@ -9,6 +9,7 @@ import {
   TITLE_STYLES,
   TITLE_STYLE_STORAGE_KEY,
   isPaletteId,
+  DEFAULT_TITLE_STYLE,
   isTitleStyleId,
   type PaletteId,
   type TitleStyleId,
@@ -55,10 +56,10 @@ function applyPalette(id: PaletteId) {
   else document.documentElement.setAttribute("data-palette", id);
 }
 
-// Hero title style: same pattern on <html data-title-style> (default: fuse).
+// Hero title style: same pattern on <html data-title-style> (default: DEFAULT_TITLE_STYLE).
 const readTitleStyle = (): TitleStyleId => {
   const value = document.documentElement.getAttribute("data-title-style");
-  return isTitleStyleId(value) ? value : "fuse";
+  return isTitleStyleId(value) ? value : DEFAULT_TITLE_STYLE;
 };
 const subscribeTitleStyle = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
@@ -66,15 +67,15 @@ const subscribeTitleStyle = (onChange: () => void) => {
   return () => observer.disconnect();
 };
 function applyTitleStyle(id: TitleStyleId) {
-  if (id === "fuse") document.documentElement.removeAttribute("data-title-style");
+  if (id === DEFAULT_TITLE_STYLE) document.documentElement.removeAttribute("data-title-style");
   else document.documentElement.setAttribute("data-title-style", id);
 }
 function storedTitleStyle(): TitleStyleId {
   try {
     const value = localStorage.getItem(TITLE_STYLE_STORAGE_KEY);
-    return isTitleStyleId(value) ? value : "fuse";
+    return isTitleStyleId(value) ? value : DEFAULT_TITLE_STYLE;
   } catch {
-    return "fuse";
+    return DEFAULT_TITLE_STYLE;
   }
 }
 
@@ -104,7 +105,7 @@ export function PalettePreview({ lang }: { lang: Locale }) {
   const t = TEXT[lang];
   const palette = useSyncExternalStore(subscribe, readPalette, () => "current" as PaletteId);
   const active = PALETTES.find((p) => p.id === palette) ?? PALETTES[0];
-  const titleStyle = useSyncExternalStore(subscribeTitleStyle, readTitleStyle, () => "fuse" as TitleStyleId);
+  const titleStyle = useSyncExternalStore(subscribeTitleStyle, readTitleStyle, () => DEFAULT_TITLE_STYLE);
   const [open, setOpen] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const panelId = useId();

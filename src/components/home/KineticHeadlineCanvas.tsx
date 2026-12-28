@@ -98,6 +98,10 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
 
     let particles: Particle[] = [];
     let rafId = 0;
+    // The loop runs only while something moves; it stops once the title has
+    // settled and restarts on pointer movement, resize, font or palette change.
+    let running = false;
+    let moving = false;
     let pointerX = -9999;
     let pointerY = -9999;
     let width = 0;
@@ -256,8 +260,12 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
       return next;
     };
 
-    const build = () => {
-      const rect = wrap.getBoundingClientRect();
+    // All layout/style reads happen before the canvas is resized, so the
+    // browser never has to recalculate layout mid-build (no forced reflow).
+    const build = (size?: { width: number; height: number }) => {
+      const rect = size ?? wrap.getBoundingClientRect();
+      family =
+        getComputedStyle(document.body).getPropertyValue("--font-atkinson").trim() || family;
       width = Math.max(300, Math.round(rect.width));
       height = Math.max(150, Math.round(rect.height));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -267,8 +275,6 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      family =
-        getComputedStyle(document.body).getPropertyValue("--font-atkinson").trim() || family;
       const off = document.createElement("canvas");
       off.width = width;
       off.height = height;
@@ -285,7 +291,10 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
         p.angle = p.targetAngle;
         return;
       }
-      if (elapsed <= p.delay) return;
+      if (elapsed <= p.delay) {
+        moving = true;
+        return;
+      }
       const dx = p.tx - p.x;
       const dy = p.ty - p.y;
       p.vx = (p.vx + dx * 0.095) * 0.78;
@@ -302,6 +311,15 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
       p.x += p.vx;
       p.y += p.vy;
       p.angle += (p.targetAngle - p.angle) * 0.1;
+      if (
+        Math.abs(dx) > 0.2 ||
+        Math.abs(dy) > 0.2 ||
+        Math.abs(p.vx) > 0.05 ||
+        Math.abs(p.vy) > 0.05 ||
+        Math.abs(p.targetAngle - p.angle) > 0.002
+      ) {
+        moving = true;
+      }
     };
 
     const drawFuse = (elapsed: number) => {
@@ -409,6 +427,7 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
     /** tablets: fall under gravity, bounce, then spring like the others. */
     const fall = (p: Particle, elapsed: number, repel: number) => {
       if (p.landed) return move(p, elapsed, repel);
+      moving = true;
       if (elapsed <= p.delay) return;
       p.vy += 1.1;
       p.y += p.vy;
@@ -496,58 +515,107 @@ export function KineticHeadlineCanvas({ title, variant = "fuse" }: KineticHeadli
       }
     };
 
-    const draw = (now: number) => {
+    const paint = (now: number) => {
       ctx.clearRect(0, 0, width, height);
       const elapsed = now - startTime;
       if (variant === "fuse") drawFuse(elapsed);
       else drawLetters(elapsed);
-      if (!reduced) rafId = requestAnimationFrame(draw);
+      if (reduced) return;
+      // Timed phases (fusing, blister pockets) run to their end; then the loop
+      // stops unless a particle still moves or the pointer is over the title.
+      const lastDelay = particles.reduce((m, p) => Math.max(m, p.delay), 0);
+      const phasesEnd =
+        variant === "fuse"
+          ? FUSE_START + FUSE_TIME
+          : variant === "blister"
+            ? 450 + lastDelay * 0.9 + 380
+            : 0;
+      if (moving || elapsed < phasesEnd || pointerX > -9999) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        running = false;
+      }
+    };
+    const draw = (now: number) => {
+      moving = false;
+      paint(now);
+    };
+    const start = () => {
+      if (reduced) {
+        paint(performance.now());
+        return;
+      }
+      if (running) return;
+      running = true;
+      rafId = requestAnimationFrame(draw);
     };
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       pointerX = e.clientX - rect.left;
       pointerY = e.clientY - rect.top;
+      start();
     };
     const onPointerLeave = () => {
       pointerX = -9999;
       pointerY = -9999;
+      start(); // let pushed capsules spring back
     };
 
-    build();
-    draw(performance.now());
-    // Rebuild once the page font is ready, if it arrives after mount.
     let alive = true;
+    // Start once the browser is idle after loading (at most ~1s later), so
+    // building the particles does not compete with hydration and the hero
+    // photo's first paint.
+    let ready = false;
+    const begin = () => {
+      if (!alive || ready) return;
+      ready = true;
+      build();
+      start();
+    };
+    // Safari has no requestIdleCallback: fall back to a short timeout.
+    const hasIdle = typeof window.requestIdleCallback === "function";
+    const idleId = hasIdle
+      ? window.requestIdleCallback(begin, { timeout: 1000 })
+      : window.setTimeout(begin, 200);
+    // Rebuild once the page font is ready, if it arrives after mount.
     const fontsAtMount = document.fonts?.status === "loaded";
     document.fonts?.ready.then(() => {
-      if (!alive || fontsAtMount) return;
+      if (!alive || fontsAtMount || !ready) return;
       build();
-      if (reduced) draw(performance.now());
+      start();
     });
 
     // Palette preview: recolour in place (reduced motion has no loop, so redraw).
     const paletteObserver = new MutationObserver(() => {
       tones = readTones();
-      if (reduced) draw(performance.now());
+      if (ready) start();
     });
     paletteObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["data-palette"],
     });
 
-    const onResize = () => {
-      build();
-      if (reduced) draw(performance.now());
-    };
-    window.addEventListener("resize", onResize);
+    // The observer hands over the new size, so resizing needs no layout read;
+    // its first call (same size) is skipped so the intro is not restarted.
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      const box = entry.contentRect;
+      if (!ready) return;
+      if (Math.max(300, Math.round(box.width)) === width && Math.max(150, Math.round(box.height)) === height) return;
+      build(box);
+      start();
+    });
+    resizeObserver.observe(wrap);
     canvas.addEventListener("pointermove", onPointerMove, { passive: true });
     canvas.addEventListener("pointerleave", onPointerLeave);
 
     return () => {
       alive = false;
+      if (hasIdle) window.cancelIdleCallback(idleId);
+      else window.clearTimeout(idleId);
       cancelAnimationFrame(rafId);
       paletteObserver.disconnect();
-      window.removeEventListener("resize", onResize);
+      resizeObserver.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
     };

@@ -1,16 +1,16 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
-import { isTitleStyleId, type TitleStyleId } from "@/config/palettes";
+import { DEFAULT_TITLE_STYLE, isTitleStyleId, type TitleStyleId } from "@/config/palettes";
 import { EcgTrace } from "./EcgTrace";
 import { HeroHeadline } from "./HeroHeadline";
 import { KineticHeadlineCanvas } from "./KineticHeadlineCanvas";
 
 // The title style is chosen in the review preview (PalettePreview) through
-// <html data-title-style>; without it (the public site) capsules fuse.
+// <html data-title-style>; without it (the public site) DEFAULT_TITLE_STYLE.
 const read = (): TitleStyleId => {
   const value = document.documentElement.getAttribute("data-title-style");
-  return isTitleStyleId(value) ? value : "fuse";
+  return isTitleStyleId(value) ? value : DEFAULT_TITLE_STYLE;
 };
 const subscribe = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
@@ -23,7 +23,7 @@ const subscribe = (onChange: () => void) => {
  * directly beneath it, then the heartbeat line.
  */
 export function HeroTitle({ title, subtitle }: { title: string; subtitle: ReactNode }) {
-  const style = useSyncExternalStore(subscribe, read, () => "fuse" as TitleStyleId);
+  const style = useSyncExternalStore(subscribe, read, () => DEFAULT_TITLE_STYLE);
 
   if (style === "monitor") {
     return (

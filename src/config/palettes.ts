@@ -149,17 +149,19 @@ export const paletteInitScript = `(function(){try{var ids=${JSON.stringify(
   PALETTE_IDS,
 )},k=${JSON.stringify(PALETTE_STORAGE_KEY)},q=new URLSearchParams(location.search).get(${JSON.stringify(
   PALETTE_QUERY_PARAM,
-)});if(ids.indexOf(q)>-1)localStorage.setItem(k,q);var p=localStorage.getItem(k);if(p&&p!=="current"&&ids.indexOf(p)>-1)document.documentElement.setAttribute("data-palette",p);var s=localStorage.getItem("title-style-preview");if(["letters","tablets","blister","monitor"].indexOf(s)>-1)document.documentElement.setAttribute("data-title-style",s)}catch(e){}})()`;
+)});if(ids.indexOf(q)>-1)localStorage.setItem(k,q);var p=localStorage.getItem(k);if(p&&p!=="current"&&ids.indexOf(p)>-1)document.documentElement.setAttribute("data-palette",p);var s=localStorage.getItem("title-style-preview");if(["fuse","tablets","blister","monitor"].indexOf(s)>-1)document.documentElement.setAttribute("data-title-style",s)}catch(e){}})()`;
 
 /* Hero title styles, shown to the client through the same preview panel. */
 export type TitleStyleId = "fuse" | "letters" | "tablets" | "blister" | "monitor";
 export const TITLE_STYLES: readonly { id: TitleStyleId; name: Record<Locale, string> }[] = [
-  { id: "fuse", name: { de: "Kapseln verschmelzen", en: "Capsules fuse" } },
   { id: "letters", name: { de: "Buchstaben-Kapseln", en: "Letter capsules" } },
+  { id: "fuse", name: { de: "Kapseln verschmelzen", en: "Capsules fuse" } },
   { id: "tablets", name: { de: "Tabletten", en: "Tablets" } },
   { id: "blister", name: { de: "Blisterstreifen", en: "Blister strip" } },
   { id: "monitor", name: { de: "Monitor", en: "Monitor" } },
 ];
+/** The public site's title style; the init script above only sets the others. */
+export const DEFAULT_TITLE_STYLE: TitleStyleId = "letters";
 export const TITLE_STYLE_STORAGE_KEY = "title-style-preview";
 export const isTitleStyleId = (value: unknown): value is TitleStyleId =>
   typeof value === "string" && TITLE_STYLES.some((s) => s.id === value);

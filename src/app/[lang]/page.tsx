@@ -105,7 +105,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { home } = dict;
 
   return (
-    <main id="main" tabIndex={-1} className="flex-1 bg-night text-night-ink-2 outline-none">
+    <main id="main" tabIndex={-1} className="home-main flex-1 bg-night text-night-ink-2 outline-none">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -66,6 +66,7 @@
       "title": "The Global Nutrition Experiment",
       "lead": "How ultra-processed foods (UPF) harm our health.",
       "primary": "To the facts",
+      "slides": {"label": "Background images", "show": "Show image {n} of {total}"},
       "secondary": "Join the community",
       "images": [
         "Ice cream cones with colourful scoops and sprinkles lying on a white table",
@@ -288,6 +289,7 @@
         "subtitle": "What we eat also affects our children and grandchildren",
         "text": "Animal studies show that dietary influences can be passed on to offspring through epigenetic changes. There is considerable evidence that UPF also harm future generations. A topic that has so far received little attention.",
         "link": "Learn more",
+        "linkContext": "about the long-term effects across generations",
         "photoAlt": "Old family photo: a young man with glasses, a man in a suit and an elderly man sitting together in a living room"
       }
     },

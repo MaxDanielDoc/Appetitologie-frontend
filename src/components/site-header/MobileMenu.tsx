@@ -86,6 +86,21 @@ export function MobileMenu({ lang, dict }: MobileMenuProps) {
               const tone = active ? "text-beet" : "text-ink";
               const href = localizedHref(lang, item.path);
 
+              if (item.button) {
+                return (
+                  <li key={item.key} className="flex py-4">
+                    <Link
+                      href={href}
+                      aria-current={current}
+                      onClick={close}
+                      className="inline-flex h-12 w-full items-center justify-center rounded-full bg-alert px-6 text-lg font-semibold text-on-alert shadow-raise transition-colors hover:bg-alert-strong active:translate-y-px"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              }
+
               if (!item.panel) {
                 return (
                   <li key={item.key} className="flex">
